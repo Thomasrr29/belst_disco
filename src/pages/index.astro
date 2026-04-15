@@ -1,11 +1,153 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import WelcomeScreen from '../components/WelcomeScreen.astro';
+import HeroSection from '../components/HeroSection.astro';
 ---
 
 <Layout>
-	<Welcome />
+
+  <!-- Welcome screen (fixed, covers everything on load) -->
+  <WelcomeScreen />
+
+  <!-- Main site — hidden until portal transition completes -->
+  <main
+    id="site-main"
+    style="opacity:0; pointer-events:none; transition: opacity .8s ease;"
+    aria-label="Belts Party"
+  >
+
+    <!-- Stage 01: Brand Manifesto Hero -->
+    <HeroSection />
+
+    <!-- Stage 02: Mapa Interactivo (TODO) -->
+    <section
+      class="bp-section grain"
+      id="stage-02"
+      data-stage="02"
+      aria-label="Stage 02: Mapa"
+      style="min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--night);"
+    >
+      <div style="text-align:center;">
+        <p class="stage-label" style="margin-bottom:16px;"><span>—</span> Stage 02 <span>—</span></p>
+        <h2 class="t-h1" style="color:var(--cream); margin-bottom:16px;">Mapa<br/><span class="text-grad">Interactivo</span></h2>
+        <p class="t-body-m" style="color:var(--silver);">Medellín entera es nuestra discoteca</p>
+      </div>
+    </section>
+
+    <!-- Stage 03: Manifiesto -->
+    <section
+      class="bp-section grain"
+      id="stage-03"
+      data-stage="03"
+      aria-label="Stage 03: Manifiesto"
+      style="min-height:100vh; display:flex; align-items:center; justify-content:center;"
+    >
+      <div style="max-width:720px; margin:0 auto; padding:60px 24px; text-align:left;">
+        <p class="stage-label" style="margin-bottom:40px;"><span>—</span> Stage 03 <span>—</span></p>
+        <p class="t-h1 reveal" style="margin-bottom:12px;">No importa el lugar.</p>
+        <p class="t-h2 reveal" style="color:var(--red); margin-bottom:40px;">Nosotros lo hacemos el mejor.</p>
+        <p class="t-body-l reveal" style="color:var(--silver); margin-bottom:8px;">Desde un parqueadero hasta un estadio.</p>
+        <p class="t-body-l reveal" style="color:var(--silver); margin-bottom:48px;">La fiesta siempre está donde estamos nosotros.</p>
+        <p class="t-h2 reveal" style="margin-bottom:8px;">Pocas personas se atreven.</p>
+        <p class="t-h1 reveal" style="color:var(--red);">¿Eres de los que sí?</p>
+      </div>
+    </section>
+
+    <!-- Stage 04: Las Memorias (TODO) -->
+    <section
+      class="bp-section grain"
+      id="stage-04"
+      data-stage="04"
+      aria-label="Stage 04: Las Memorias"
+      style="min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--night);"
+    >
+      <div style="text-align:center;">
+        <p class="stage-label" style="margin-bottom:16px;"><span>—</span> Stage 04 <span>—</span></p>
+        <h2 class="t-h1" style="color:var(--cream);">Las <span class="text-grad">Memorias</span></h2>
+      </div>
+    </section>
+
+    <!-- Stage 05: Los DJs (TODO) -->
+    <section
+      class="bp-section grain"
+      id="stage-05"
+      data-stage="05"
+      aria-label="Stage 05: Los DJs"
+      style="min-height:100vh; display:flex; align-items:center; justify-content:center;"
+    >
+      <div style="text-align:center;">
+        <p class="stage-label" style="margin-bottom:16px;"><span>—</span> Stage 05 <span>—</span></p>
+        <h2 class="t-h1" style="color:var(--cream);">Los <span class="text-grad">DJs</span></h2>
+      </div>
+    </section>
+
+    <!-- Stage 06: Reservar -->
+    <section
+      class="bp-section grain"
+      id="stage-06"
+      data-stage="06"
+      aria-label="Stage 06: Reservar"
+      style="min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--night);"
+    >
+      <div style="max-width:640px; margin:0 auto; padding:80px 24px; text-align:center;">
+        <p class="stage-label reveal" style="margin-bottom:24px;"><span>—</span> Stage Final <span>—</span></p>
+        <h2 class="t-h1 reveal" style="margin-bottom:16px;">¿Te atreves?</h2>
+        <p class="t-body-l reveal" style="color:var(--silver); margin-bottom:48px;">
+          Consigue tus boletas antes de que se acaben
+        </p>
+
+        <div class="ticket-tiers reveal" style="margin-bottom:40px;">
+          <div class="tier">
+            <span class="tier-name">Lanzamiento</span>
+            <span class="tier-price">20K</span>
+            <span class="tier-unit">COP</span>
+          </div>
+          <div class="tier active">
+            <span class="tier-name">Etapa 1</span>
+            <span class="tier-price">25K</span>
+            <span class="tier-unit">COP</span>
+          </div>
+          <div class="tier">
+            <span class="tier-name">Etapa 2</span>
+            <span class="tier-price">35K</span>
+            <span class="tier-unit">COP</span>
+          </div>
+          <div class="tier">
+            <span class="tier-name">Sitio</span>
+            <span class="tier-price">70K</span>
+            <span class="tier-unit">COP</span>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;" class="reveal">
+          <a
+            href="https://wa.me/573053742178?text=Quiero%20mis%20boletas%20para%20Project%20Belt%204"
+            class="btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Conseguir boletas &rarr;
+          </a>
+          <a
+            href="https://wa.me/573053742178?text=Quiero%20entrar%20a%20la%20lista%20de%20espera"
+            class="btn-secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Lista de espera
+          </a>
+        </div>
+
+        <p class="t-label reveal" style="color:var(--dusk); margin-top:32px;">
+          Instagram:
+          <a href="https://instagram.com/beltsparty" style="color:var(--silver);" target="_blank" rel="noopener noreferrer">
+            @beltsparty
+          </a>
+          &nbsp;·&nbsp; WhatsApp: 305-374-2178
+        </p>
+      </div>
+    </section>
+
+  </main>
+
 </Layout>
