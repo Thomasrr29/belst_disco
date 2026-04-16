@@ -1,468 +1,486 @@
 ---
 // src/components/MemorySystem.astro
 const memories = [
-  { id: 'centauro', title: 'CENTAURO', date: 'STAGE 01', quote: 'No fue el lugar... fue lo que pasó esa noche.', img: '/disco/2.png' },
-  { id: 'suramericana', title: 'SURAMERICANA', date: 'STAGE 02', quote: 'Rostros conocidos. Secretos nuevos.', img: '/disco/6.png' },
-  { id: 'provenza', title: 'PROVENZA', date: 'STAGE 03', quote: 'Donde se rompieron todas las reglas.', img: '/disco/8.png' },
-  { id: 'laspalmas', title: 'LAS PALMAS', date: 'STAGE 04', quote: 'Aún intentamos recordar cómo terminó.', img: '/disco/10.png' }
+  { id: 'urban', title: 'SOSPECHOSO PRINCIPAL', name: 'URBAN', role: 'EL CEREBRO', img: '/urban.png', x: 50, y: 50, type: 'character', tilt: -2 },
+  { id: 'cupid', title: 'OBJETIVO', name: 'CUPIDO', role: 'EL GUARDIÁN', img: '/cupido.png', x: 78, y: 28, type: 'character', tilt: 5 },
+  { id: 'centauro', title: 'EVIDENCIA 01', name: 'CENTAURO', date: 'ETAPA 01', quote: 'No fue el lugar... fue lo que pasó.', img: '/disco/2.png', x: 22, y: 30, type: 'party', tilt: -4 },
+  { id: 'suramericana', title: 'EVIDENCIA 02', name: 'SURAMERICANA', date: 'ETAPA 02', quote: 'Rostros conocidos. Secretos nuevos.', img: '/disco/6.png', x: 18, y: 65, type: 'party', tilt: 3 },
+  { id: 'provenza', title: 'EVIDENCIA 03', name: 'PROVENZA', date: 'ETAPA 03', quote: 'Donde se rompieron todas las reglas.', img: '/disco/8.png', x: 40, y: 82, type: 'party', tilt: -2 },
+  { id: 'laspalmas', title: 'EVIDENCIA 04', name: 'LAS PALMAS', date: 'ETAPA 04', quote: 'Aún intentamos recordar cómo terminó.', img: '/disco/10.png', x: 80, y: 72, type: 'party', tilt: 6 }
+];
+
+const connections = [
+  { from: 'urban', to: 'cupid' },
+  { from: 'urban', to: 'centauro' },
+  { from: 'urban', to: 'suramericana' },
+  { from: 'urban', to: 'provenza' },
+  { from: 'urban', to: 'laspalmas' },
+  { from: 'cupid', to: 'laspalmas' },
+  { from: 'centauro', to: 'suramericana' },
+  { from: 'provenza', to: 'laspalmas' }
 ];
 ---
 
-<section class="bp-section memory-system" id="stage-04" data-stage="04" aria-label="Stage 04: Mapa de Memorias">
+<section class="bp-section evidence-board-system" id="stage-04" data-stage="04" aria-label="Stage 04: Tablero de Evidencias">
   
-  <!-- BACKGROUND LAYER -->
-  <div class="bg-layer grain">
-    <!-- Colored Shadows (Ambient Orbs) -->
-    <div class="ambient-orb red-orb"></div>
-    <div class="ambient-orb purple-orb"></div>
-    <div class="ambient-orb green-orb"></div>
+  <!-- BACKGROUND TEXTURE -->
+  <div class="board-bg">
+    <div class="urban-texture" style="background-image: url('/urban.png');"></div>
     
-    <!-- Dynamic Cinematic Image Container -->
-    <div class="dynamic-bg-container">
-      <img id="active-memory-bg" src="" alt="Background Memory" />
-      <div class="vignette-overlay"></div>
+    <!-- Ambient assets layer -->
+    <div class="ambient-assets-layer">
+      <img src="/drinks2.png" class="amb-asset amb-1" alt="" />
+      <img src="/drinks3.png" class="amb-asset amb-2" alt="" />
+      <img src="/fireblocks2.png" class="amb-asset amb-3" alt="" />
+      <img src="/drinks4.png" class="amb-asset amb-4" alt="" />
     </div>
+
+    <!-- Soft Ambient Lights -->
+    <div class="board-ambient-lights">
+      <div class="b-orb b-red"></div>
+      <div class="b-orb b-violet"></div>
+      <div class="b-orb b-blue"></div>
+    </div>
+
+    <div class="board-overlay"></div>
+    <div class="grain"></div>
   </div>
 
-  <!-- FLASH MICRO-INTERACTION -->
-  <div class="flash-overlay" id="flash-effect"></div>
+  <!-- THE BOARD CONTENT -->
+  <div class="board-container">
+    
+    <!-- SVG CONNECTION LAYER -->
+    <svg class="connection-layer" id="svg-connections" viewBox="0 0 100 100" preserveAspectRatio="none">
+      {connections.map((conn) => (
+        <path 
+          id={`path-${conn.from}-${conn.to}`}
+          class="connection-line" 
+          d="" 
+          data-from={conn.from} 
+          data-to={conn.to}
+        />
+      ))}
+    </svg>
 
-  <!-- CONTENT LAYER -->
-  <div class="content-layer">
-    <div class="container-center">
-      
-      <!-- Typography Backwall (Optional text behind cards) -->
-      <div class="backwall-text t-display">MEMORIAS</div>
-
-      <!-- INTERACTIVE MAP GRID -->
-      <div class="map-grid-container gs-reveal">
-        <!-- Abstract coordinate lines -->
-        <div class="map-grid-lines"></div>
-
-        {memories.map((mem, index) => {
-          // Hardcoded coordinate mapping based on index for the visual abstract map
-          const coords = [
-            { x: 30, y: 25 }, // Centauro
-            { x: 20, y: 60 }, // Suramericana
-            { x: 65, y: 75 }, // Provenza
-            { x: 80, y: 35 }  // Las Palmas
-          ][index] || { x: 50, y: 50 };
-
-          return (
-            <button 
-              class="map-node" 
-              data-index={index}
-              data-bg={mem.img}
-              data-title={mem.title}
-              data-date={mem.date}
-              data-quote={mem.quote}
-              style={`left: ${coords.x}%; top: ${coords.y}%;`}
-            >
-              <div class="node-pulse"></div>
-              <div class="node-core"></div>
-              <span class="node-label t-label">{mem.title}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <!-- EVENT INFO BOX (Revealed on click) -->
-      <div class="active-info-panel" id="info-panel">
-        <p class="t-label accent-color" id="info-date"></p>
-        <h2 class="t-h1" id="info-title"></h2>
-        <p class="t-body-l quote-text" id="info-quote"></p>
-        <button class="btn-secondary close-memory-btn" id="close-memory">VOLVER A EXPLORAR</button>
-      </div>
-
+    <!-- EVIDENCE CARDS -->
+    <div class="nodes-wrap">
+      {memories.map((mem) => (
+        <div 
+          id={mem.id}
+          class={`evidence-card node-${mem.type} gs-pin`}
+          style={`left: ${mem.x}%; top: ${mem.y}%; transform: rotate(${mem.tilt}deg);`}
+        >
+          <div class="card-inner">
+            <div class="card-pin"></div>
+            {mem.title && <div class="card-label-top t-label">{mem.title}</div>}
+            <div class="card-photo-wrap">
+               <img src={mem.img} alt={mem.name || 'Evidencia'} class="card-photo" />
+               <div class="photo-glitch"></div>
+            </div>
+            {mem.name && (
+              <div class="card-label-bottom">
+                 <span class="card-name">{mem.name}</span>
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
     </div>
+
+    <!-- SCATTERED HUMOROUS NOTES (Post-its) -->
+    <div class="scattered-notes">
+       <div class="post-it note-1 gs-pin" style="left: 5%; top: 40%; transform: rotate(-8deg);">
+          <p>Dosis de caos recomedada: 10/10</p>
+       </div>
+       <div class="post-it note-2 gs-pin" style="left: 85%; top: 10%; transform: rotate(5deg);">
+          <p>¿Quién trajo el cupido de 2 metros?</p>
+       </div>
+       <div class="post-it note-3 gs-pin" style="left: 8%; top: 82%; transform: rotate(12deg);">
+          <p>Nadie recuerda cómo terminó esta noche.</p>
+       </div>
+       <div class="post-it note-4 gs-pin" style="left: 55%; top: 88%; transform: rotate(-4deg);">
+          <p>Evidencia robada de la barra.</p>
+       </div>
+       <div class="post-it note-5 gs-pin" style="left: 35%; top: 12%; transform: rotate(4deg); background: #fdd;">
+          <p>Huele a mezcal y decisiones cuestionables.</p>
+       </div>
+       <div class="post-it note-6 gs-pin" style="left: 72%; top: 58%; transform: rotate(-10deg); background: #dfd;">
+          <p>El DJ es un holograma, estoy 90% seguro.</p>
+       </div>
+       <div class="post-it note-7 gs-pin" style="left: 20%; top: 5%; transform: rotate(-15deg); background: #ffd;">
+          <p>Nota: No mezclar fuego con aguardiente.</p>
+       </div>
+    </div>
+
   </div>
 </section>
 
 <style>
-  /* Base System */
-  .memory-system {
+  @import url('https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Space+Mono:wght@400;700&display=swap');
+
+  .evidence-board-system {
     position: relative;
     width: 100%;
-    min-height: 110vh;
-    background: var(--night);
+    min-height: 120vh;
+    background: #08080c;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 160px 0; /* More padding from other sections */
   }
 
   /* --- 1. Background Layers --- */
-  .bg-layer {
+  .board-bg {
     position: absolute;
     inset: 0;
     z-index: 1;
-    overflow: hidden;
+  }
+  .urban-texture {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.08;
+    filter: grayscale(1) contrast(1.5);
+  }
+  /* Gritty board texture */
+  .board-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+    background-image: url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+    pointer-events: none;
   }
 
-  /* Colored ambient blurred shadows exactly like the reference */
-  .ambient-orb {
+  .board-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 20%, #08080c 98%);
+    z-index: 5;
+  }
+
+  /* --- Ambient Assets --- */
+  .ambient-assets-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .amb-asset {
+    position: absolute;
+    opacity: 0.12;
+    filter: grayscale(1) brightness(0.8) blur(2px);
+    mix-blend-mode: screen;
+    -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  }
+  .amb-1 { width: 300px; top: 10%; left: -5%; transform: rotate(-15deg); }
+  .amb-2 { width: 250px; bottom: 5%; right: 2%; transform: rotate(10deg); }
+  .amb-3 { width: 350px; top: 20%; right: -10%; transform: rotate(-5deg); opacity: 0.08; }
+  .amb-4 { width: 200px; bottom: 20%; left: 15%; transform: rotate(20deg); opacity: 0.06; }
+
+  /* --- Ambient Light Orbs --- */
+  .board-ambient-lights {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .b-orb {
     position: absolute;
     border-radius: 50%;
     filter: blur(120px);
-    opacity: 0.6;
-    z-index: 2;
-    pointer-events: none;
+    opacity: 0.25;
     mix-blend-mode: screen;
-  }
-  .red-orb {
-    width: 60vw; height: 60vw;
-    background: radial-gradient(circle, rgba(220, 20, 60, 0.4) 0%, transparent 70%);
-    top: -10%; right: -10%;
-  }
-  .purple-orb {
-    width: 50vw; height: 50vw;
-    background: radial-gradient(circle, rgba(123, 47, 255, 0.3) 0%, transparent 70%);
-    bottom: -20%; left: 20%;
-  }
-  .green-orb {
-    width: 40vw; height: 40vw;
-    background: radial-gradient(circle, rgba(0, 80, 50, 0.5) 0%, transparent 70%);
-    top: 30%; left: -10%;
-    mix-blend-mode: color-dodge;
-  }
-
-  .dynamic-bg-container {
-    position: absolute;
-    inset: -5%; /* Exceed bounds for wobble animation */
-    z-index: 3;
-    opacity: 0;
-    pointer-events: none;
     will-change: transform, opacity;
   }
-  .dynamic-bg-container img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: blur(6px) brightness(0.6) contrast(1.2) sepia(0.3) saturate(1.5) hue-rotate(-15deg);
+  .b-red {
+    width: 50vw; height: 50vw;
+    background: radial-gradient(circle, rgba(255, 45, 85, 0.4) 0%, transparent 70%);
+    top: -10%; right: -5%;
+    animation: orb-float 22s ease-in-out infinite alternate;
   }
-  .vignette-overlay {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle, transparent 30%, var(--night) 90%);
-    z-index: 4;
+  .b-violet {
+    width: 60vw; height: 60vw;
+    background: radial-gradient(circle, rgba(123, 47, 255, 0.3) 0%, transparent 70%);
+    bottom: -15%; left: -10%;
+    animation: orb-float 28s ease-in-out infinite alternate-reverse;
   }
-
-  /* --- 2. Flash Overlay Effect --- */
-  .flash-overlay {
-    position: absolute;
-    inset: 0;
-    background: #ffffff; /* Bright white/black for camera flash glitch */
-    opacity: 0;
-    z-index: 90;
-    pointer-events: none;
+  .b-blue {
+    width: 45vw; height: 45vw;
+    background: radial-gradient(circle, rgba(0, 122, 255, 0.25) 0%, transparent 70%);
+    top: 30%; left: 15%;
+    animation: orb-float 35s ease-in-out infinite alternate;
   }
 
-  /* --- 3. Content Layout --- */
-  .content-layer {
+  @keyframes orb-float {
+    0% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+    50% { transform: translate(4vw, -3vh) scale(1.1); opacity: 0.3; }
+    100% { transform: translate(-2vw, 2vh) scale(0.95); opacity: 0.2; }
+  }
+
+  /* --- 2. The Board UI --- */
+  .board-container {
     position: relative;
     z-index: 10;
     width: 100%;
-    height: 100%;
+    height: 100vh;
+    max-width: 1400px;
     display: flex;
     align-items: center;
     justify-content: center;
+    margin: 0 auto;
   }
 
-  .container-center {
-    position: relative;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 5vw;
-  }
-
-  /* Huge text behind cards */
-  .backwall-text {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: clamp(80px, 18vw, 300px);
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.05);
-    z-index: 1;
-    pointer-events: none;
-    letter-spacing: -0.02em;
-    width: 100%;
-    text-align: center;
-  }
-
-  /* --- Interactive Map Grid --- */
-  .map-grid-container {
-    position: relative;
-    z-index: 10;
-    width: 90vw;
-    max-width: 1000px;
-    height: 65vh;
-    border: 1px solid rgba(255,255,255,0.05);
-    background: radial-gradient(ellipse at center, rgba(15,15,26,0.6) 0%, transparent 65%);
-    border-radius: var(--r-md);
-  }
-
-  .map-grid-lines {
+  .connection-layer {
     position: absolute;
     inset: 0;
-    background-image: 
-      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
     pointer-events: none;
-    border-radius: inherit;
-    mask-image: radial-gradient(circle at center, black 30%, transparent 95%);
-    -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 95%);
+  }
+  .connection-line {
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 0.15;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    opacity: 0.4;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 2px var(--red));
   }
 
-  .map-node {
+  /* --- 3. Evidence Cards --- */
+  .nodes-wrap {
     position: absolute;
-    transform: translate(-50%, -50%);
-    background: transparent;
+    inset: 0;
+    z-index: 20;
+  }
+
+  .evidence-card {
+    position: absolute;
+    background: none;
     border: none;
+    padding: 0;
     cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    will-change: transform;
+  }
+
+  .card-inner {
+    background: #eef;
+    padding: 10px 10px 30px 10px;
+    /* Deep multi-layered shadows for depth */
+    box-shadow: 
+      0 1px 1px rgba(0,0,0,0.11), 
+      0 2px 2px rgba(0,0,0,0.11), 
+      0 4px 4px rgba(0,0,0,0.11), 
+      0 8px 8px rgba(0,0,0,0.11), 
+      0 16px 16px rgba(0,0,0,0.11), 
+      0 32px 32px rgba(0,0,0,0.11);
+    border: 1px solid rgba(0,0,0,0.1);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    transition: filter 0.4s ease, opacity 0.4s ease;
+    position: relative;
   }
 
-  .node-core {
-    width: 12px;
-    height: 12px;
+  .node-character .card-inner { background: #fff; transform: scale(1.1); }
+  .node-character#urban { z-index: 50; }
+
+  .card-pin {
+    position: absolute;
+    top: -5px;
+    width: 12px; height: 12px;
     background: var(--red);
     border-radius: 50%;
-    box-shadow: 0 0 15px var(--red);
-    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.3s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 0 10px var(--red);
   }
 
-  .node-pulse {
+  .card-label-top {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    color: #445;
+    margin-bottom: 6px;
+    letter-spacing: 0.1em;
+  }
+
+  .card-photo-wrap {
+    width: clamp(100px, 12vw, 180px);
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    position: relative;
+    background: #222;
+  }
+  .card-photo {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: sepia(0.2) contrast(1.1);
+  }
+
+  .card-label-bottom {
+    margin-top: 10px;
+    font-family: 'Gochi Hand', cursive;
+    font-size: 18px;
+    color: #112;
+  }
+
+  .evidence-card:hover {
+    transform: scale(1.05) rotate(0deg) !important;
+    z-index: 100;
+  }
+
+  /* --- 4. Humorous Notes --- */
+  .post-it {
     position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 44px; height: 44px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 45, 85, 0.6);
-    opacity: 0;
-    animation: ping 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-
-  @keyframes ping {
-    75%, 100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
-    0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.8; }
-  }
-
-  .node-label {
-    position: absolute;
-    top: 18px;
-    white-space: nowrap;
-    color: var(--silver);
-    background: rgba(8,8,16,0.8);
-    padding: 4px 8px;
-    border-radius: 4px;
-    border: 1px solid rgba(255,255,255,0.1);
-    opacity: 0.6;
-    transition: color 0.3s, opacity 0.3s, border-color 0.3s;
-  }
-
-  .map-node:hover .node-core, .map-node.active .node-core {
-    transform: scale(1.5);
-    background: #fff;
-    box-shadow: 0 0 25px rgba(255,255,255,0.8);
-  }
-  .map-node:hover .node-label, .map-node.active .node-label {
-    color: #fff;
-    opacity: 1;
-    border-color: rgba(255,45,85,0.5);
-  }
-
-
-  /* --- 4. Info Panel (Hidden initially) --- */
-  .active-info-panel {
-    position: absolute;
-    z-index: 20;
-    text-align: center;
+    width: 180px;
+    padding: 15px;
+    background: #ffd;
+    box-shadow: 2px 5px 15px rgba(0,0,0,0.3);
+    font-family: 'Gochi Hand', cursive;
+    font-size: 18px;
+    color: #334;
+    z-index: 15;
     pointer-events: none;
+  }
+  .note-2 { background: #dfd; }
+  .note-3 { background: #ddf; }
+
+  /* --- 5. Instruction Box --- */
+  .da-clic-box {
+    position: absolute;
+    top: 50px; left: 50px;
+    background: rgba(15, 15, 26, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 24px;
+    border: 1px solid rgba(255, 45, 85, 0.3);
+    z-index: 100;
+    max-width: 300px;
+  }
+  .da-clic-box .accent { color: var(--red); font-weight: 700; }
+
+  /* --- 6. Reveal System --- */
+  .dynamic-reveal-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 150;
     opacity: 0;
+    pointer-events: none;
+    background: #000;
+  }
+  .dynamic-reveal-layer img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.4) blur(4px);
+  }
+  .reveal-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, transparent 20%, #000 90%);
+  }
+
+  .flash-effect {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .info-reveal {
+    position: absolute;
+    inset: 0;
+    z-index: 300;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 16px;
-    background: rgba(15, 15, 26, 0.4);
-    padding: 48px;
-    border-radius: var(--r-md);
-    backdrop-filter: blur(12px);
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    padding: 24px;
+  }
+  .info-reveal.visible { pointer-events: auto; }
+  .info-content {
+    max-width: 600px;
+    text-align: center;
+    background: rgba(8,8,16,0.6);
+    padding: 60px;
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
     border: 1px solid rgba(255,255,255,0.1);
-    box-shadow: 0 24px 64px rgba(0,0,0,0.8);
   }
-  
-  .active-info-panel.visible {
-    pointer-events: auto;
-  }
-
-  .accent-color { color: var(--red); }
-  .quote-text {
-    color: var(--silver);
-    max-width: 400px;
-    font-style: italic;
-    margin-bottom: 24px;
-  }
-  .close-memory-btn {
-    opacity: 0.8;
+  .btn-back {
+    margin-top: 40px;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 12px 32px;
+    font-family: var(--display);
+    font-size: 14px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
   }
 
-  /* Responsive layout */
-  @media (max-width: 768px) {
-    .map-grid-container {
-      height: 50vh;
-      width: 95vw;
-    }
-    .ambient-orb { filter: blur(80px); }
+  /* Responsive Mobile */
+  @media (max-width: 900px) {
+    .evidence-board-system { min-height: 100vh; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .board-container { width: 1400px; height: 100vh; }
+    .da-clic-box { top: 20px; left: 20px; transform: scale(0.8); }
   }
 </style>
 
 <script>
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
 
   document.addEventListener("DOMContentLoaded", () => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const mapNodes = document.querySelectorAll('.map-node');
-    const bgContainer = document.querySelector('.dynamic-bg-container');
-    const bgImg = document.getElementById('active-memory-bg') as HTMLImageElement;
-    const flash = document.getElementById('flash-effect');
     
-    const infoPanel = document.getElementById('info-panel');
-    const infoTitle = document.getElementById('info-title');
-    const infoDate = document.getElementById('info-date');
-    const infoQuote = document.getElementById('info-quote');
-    const closeBtn = document.getElementById('close-memory');
+    // 1. POSITIONING & CONNECTIONS
+    const nodes = document.querySelectorAll('.evidence-card');
+    const lines = document.querySelectorAll('.connection-line');
 
-    let activeCardIndex = -1;
-    let bgOscillationTween: gsap.core.Tween | null = null;
+    function updateLines() {
+      lines.forEach((line: any) => {
+        const fromId = line.dataset.from;
+        const toId = line.dataset.to;
+        const fromEl = document.getElementById(fromId);
+        const toEl = document.getElementById(toId);
 
-    // Entrance Animation
-    gsap.fromTo('.map-grid-container', 
-      { y: 60, opacity: 0 },
-      { 
-        y: 0, opacity: 1, duration: 1.2, ease: "power3.out",
-        scrollTrigger: { trigger: '#stage-04', start: "top 75%" } 
-      }
-    );
+        if (fromEl && toEl) {
+          const fromRect = fromEl.getBoundingClientRect();
+          const toRect = toEl.getBoundingClientRect();
+          const containerRect = document.querySelector('.board-container')!.getBoundingClientRect();
 
-    // Interaction Logic
-    mapNodes.forEach((node, index) => {
-      node.addEventListener('click', () => activateMemory(node as HTMLElement, index));
-    });
+          const x1 = ((fromRect.left + fromRect.width / 2) - containerRect.left) / containerRect.width * 100;
+          const y1 = ((fromRect.top + fromRect.height / 2) - containerRect.top) / containerRect.height * 100;
+          const x2 = ((toRect.left + toRect.width / 2) - containerRect.left) / containerRect.width * 100;
+          const y2 = ((toRect.top + toRect.height / 2) - containerRect.top) / containerRect.height * 100;
 
-    closeBtn?.addEventListener('click', resetMemory);
-
-    function activateMemory(card: HTMLElement, index: number) {
-      if (activeCardIndex === index) return;
-      activeCardIndex = index;
-
-      const imgUrl = card.dataset.bg;
-      const title = card.dataset.title;
-      const date = card.dataset.date;
-      const quote = card.dataset.quote;
-
-      // 1. The Glitch/Flash
-      gsap.fromTo(flash, 
-        { opacity: 0, scale: 1 },
-        { opacity: 1, duration: 0.05, yoyo: true, repeat: 1, ease: "none" }
-      );
-
-      // 2. Load BG and Tween
-      if (imgUrl) bgImg.src = imgUrl;
-      
-      // Reset previous oscillation if exists
-      if(bgOscillationTween) bgOscillationTween.kill();
-
-      const tl = gsap.timeline();
-      
-      // Fade in background and slight zoom reveal
-      tl.fromTo(bgContainer,
-        { opacity: 0, scale: 1.2, filter: "blur(12px)" },
-        { opacity: 1, scale: 1.05, filter: "blur(4px)", duration: 0.8, ease: "power2.out" }
-      );
-
-      // Start Alive system background drifting
-      bgOscillationTween = gsap.to(bgContainer, {
-        scale: 1.12,
-        x: 10,
-        y: 10,
-        duration: 8,
-        yoyo: true,
-        repeat: -1,
-        ease: "sine.inOut"
-      });
-
-      // 3. Map Node Status Updates
-      mapNodes.forEach((n, idx) => {
-        if (idx === index) {
-          // Selected
-          n.classList.add('active');
-          gsap.to(n, { scale: 1.2, zIndex: 10, duration: 0.6, ease: "back.out(1.2)" });
-        } else {
-          // Blurred others
-          n.classList.remove('active');
-          gsap.to(n, { scale: 0.9, opacity: 0.3, filter: "blur(6px)", zIndex: 1, duration: 0.6, ease: "power2.out" });
+          line.setAttribute('d', `M ${x1} ${y1} Q ${(x1+x2)/2 + 2} ${(y1+y2)/2 - 5} ${x2} ${y2}`);
         }
       });
-
-      // 4. Reveal Info
-      if(infoTitle && infoDate && infoQuote && infoPanel) {
-        infoTitle.textContent = title || '';
-        infoDate.textContent = date || '';
-        infoQuote.textContent = quote || '';
-
-        infoPanel.classList.add('visible');
-        
-        // Hide backwall text
-        gsap.to('.backwall-text', { opacity: 0, duration: 0.4 });
-
-        gsap.fromTo(infoPanel,
-          { opacity: 0, y: 40, scale: 0.9 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.6, delay: 0.2, ease: "back.out(1)" }
-        );
-      }
     }
 
-    function resetMemory() {
-      activeCardIndex = -1;
-      
-      const tl = gsap.timeline();
+    updateLines();
+    window.addEventListener('resize', updateLines);
 
-      // Reset info panel
-      if(infoPanel) {
-        infoPanel.classList.remove('visible');
-        gsap.to(infoPanel, { opacity: 0, y: 20, duration: 0.4 });
+    // 2. ENTRANCE ANIMATION
+    const tlEntrance = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".evidence-board-system",
+        start: "top 60%",
       }
+    });
 
-      // Restore backwall text
-      gsap.to('.backwall-text', { opacity: 1, duration: 0.6, delay: 0.2 });
+    tlEntrance.fromTo(".gs-fade", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 1 });
+    tlEntrance.fromTo(".gs-pin", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, stagger: 0.1, duration: 0.6, ease: "back.out(1.7)" }, "-=0.5");
+    tlEntrance.to(".connection-line", { strokeDashoffset: 0, opacity: 0.8, duration: 1.5, stagger: 0.1, ease: "power2.inOut" }, "-=0.5");
 
-      // Reset BG
-      if(bgOscillationTween) bgOscillationTween.kill();
-      gsap.to(bgContainer, { opacity: 0, duration: 0.6 });
-
-      // Reset Nodes
-      mapNodes.forEach((n, idx) => {
-        n.classList.remove('active');
-        gsap.to(n, { 
-          scale: 1, 
-          opacity: 1, 
-          filter: "blur(0px) brightness(1)", 
-          zIndex: 5, 
-          duration: 0.6, 
-          ease: "power2.out" 
-        });
-      });
-    }
+    // 3. REMOVED INTERACTION (Pure visual storytelling)
   });
 </script>
