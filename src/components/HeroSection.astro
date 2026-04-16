@@ -1,7 +1,5 @@
 ---
-// HeroSection.astro
-// Stage 01 — Brand manifesto hero
-// Animations triggered by 'belts:enter' custom event from WelcomeScreen
+
 ---
 
 <section
@@ -11,105 +9,95 @@
   aria-label="Stage 01: La cultura"
 >
 
-  <!-- ── Video background ─────────────────── -->
-  <div class="hero-vid-wrap" id="heroVidWrap" aria-hidden="true">
-    <iframe
-      id="heroVideo"
-      src="https://www.youtube-nocookie.com/embed/XOZnHQle_GU?autoplay=1&mute=1&loop=1&playlist=XOZnHQle_GU&controls=0&showinfo=0&modestbranding=1&iv_load_policy=3&disablekb=1&playsinline=1&rel=0"
-      style="border:0"
-      allow="autoplay; encrypted-media"
-      title="Belts Party — ambiente"
-    ></iframe>
-    <div class="hero-overlay" aria-hidden="true"></div>
+  <!-- ── Video Background ─────────────────── -->
+  <div class="hero-vid-wrap" aria-hidden="true">
+    <video autoplay muted loop playsinline class="hero-bg-video">
+      <source src="/video_initial.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay"></div>
   </div>
 
-  <!-- ── Giant BG word (parallax) ──────────── -->
-  <div class="hero-bg-word" id="heroBgWord" aria-hidden="true">BELTS</div>
+  <!-- ── Disco Lights ────────────────── -->
+  <div class="disco-lights-container" aria-hidden="true">
+    <div class="disco-light red"></div>
+    <div class="disco-light teal"></div>
+    <div class="disco-light violet"></div>
+    <div class="disco-light amber"></div>
+    <div class="disco-light pink"></div>
+    <div class="disco-light blue"></div>
+  </div>
 
-  <!-- ── Grain ──────────────────────────────── -->
-  <div class="hero-grain" aria-hidden="true"></div>
+  <!-- ── Vignette ─────────────────────── -->
+  <div class="hero-vignette" aria-hidden="true"></div>
 
-  <!-- ── Main content ───────────────────────── -->
-  <div class="hero-inner" id="heroInner">
+  <!-- ── Giant Ghost Brand Word ───────── -->
+  <div class="hero-brand-giant" id="heroBrandGiant" aria-hidden="true">BELTS</div>
 
-    <p class="hero-eyebrow" id="heroEyebrow">
-      <span class="eyebrow-dash">—</span>
-      Stage 01
-      <span class="eyebrow-dash">—</span>
-    </p>
+  <!-- ── Editorial Layout ─────────────── -->
+  <div class="hero-editorial" id="heroEditorial">
 
-    <!-- Line 1: text scramble -->
-    <h1 class="hero-line-1" id="heroLine1" aria-label="No importa el lugar.">
-      NO IMPORTA EL LUGAR.
-    </h1>
-
-    <!-- Line 2: Splitting.js char animation (red) -->
-    <h2 class="hero-line-2" id="heroLine2" data-splitting aria-label="Nosotros lo hacemos el mejor.">
-      NOSOTROS LO HACEMOS EL MEJOR.
-    </h2>
-
-    <!-- Body copy -->
-    <p class="hero-body" id="heroBody">
-      Hemos convertido parqueaderos en pistas de baile.<br />
-      La rumba no tiene dirección.
-    </p>
-
-    <!-- Social proof counters -->
-    <div class="hero-stats" id="heroStats" role="list">
-      <div class="stat" role="listitem">
-        <span
-          class="stat-num"
-          id="statPersonas"
-          data-target="300"
-          data-suffix="+"
-          aria-label="Más de 300 personas"
-        >0</span>
-        <span class="stat-label">personas</span>
-      </div>
-      <div class="stat-sep" aria-hidden="true"></div>
-      <div class="stat" role="listitem">
-        <span
-          class="stat-num"
-          id="statEventos"
-          data-target="9"
-          aria-label="9 eventos"
-        >0</span>
-        <span class="stat-label">eventos</span>
-      </div>
-      <div class="stat-sep" aria-hidden="true"></div>
-      <div class="stat" role="listitem">
-        <span
-          class="stat-num"
-          id="statDJs"
-          data-target="15"
-          data-suffix="+"
-          aria-label="Más de 15 DJs"
-        >0</span>
-        <span class="stat-label">DJs</span>
-      </div>
+    <!-- Left: Eyebrow + Manifesto -->
+    <div class="hero-left">
+      <p class="hero-eyebrow" id="heroEyebrow">
+        <span class="eyebrow-num">01</span>
+        <span class="eyebrow-sep">—</span>
+        <span>La Filosofía</span>
+      </p>
+      <h1 class="manifesto-title" id="manifestoTitle">
+        <span class="m-line">LA FIESTA</span>
+        <span class="m-line">NO TIENE LUGAR,</span>
+        <span class="m-line">LA CREAMOS</span>
+        <span class="m-line">NOSOTROS.</span>
+      </h1>
     </div>
 
-    <!-- CTA -->
-    <div class="hero-cta" id="heroCta">
-      <a
-        href="#stage-06"
-        class="btn-primary"
-        data-lenis-to="#stage-06"
-      >
-        Conseguir boletas &rarr;
-      </a>
-      <a
-        href="#stage-02"
-        class="btn-secondary"
-        data-lenis-to="#stage-02"
-      >
-        Ver el próximo evento ↓
-      </a>
+    <!-- Right: Editorial Video Monitor -->
+    <div class="hero-right">
+      <div class="editorial-monitor" id="editorialMonitor">
+        <div class="monitor-inner">
+          <video autoplay muted loop playsinline class="monitor-video">
+            <source src="/video_initial.mp4" type="video/mp4" />
+          </video>
+          <div class="monitor-overlay"></div>
+          <div class="monitor-badge">
+            <span class="monitor-month">ABR</span>
+            <span class="monitor-day">18</span>
+          </div>
+          <div class="monitor-tag">PROJECT BELT 04</div>
+        </div>
+        <div class="monitor-glow"></div>
+      </div>
     </div>
 
   </div>
 
-  <!-- ── Scroll indicator ────────────────────── -->
+  <!-- ── Bottom Zone: Description + CTA ──── -->
+  <div class="hero-bottom" id="heroBottom">
+    <p class="hero-desc-text">
+      No buscamos spots, creamos memorias. El pulso clandestino que transforma cualquier rincón de Medellín.
+    </p>
+    <a href="#stage-05" class="bp-button" data-lenis-to="#stage-05" id="heroCta">
+      ÚNETE AL CAOS &rarr;
+    </a>
+  </div>
+
+  <!-- ── Event Info Marquee ───────────────── -->
+  <div class="hero-marquee-wrap" id="heroMarquee" aria-hidden="true">
+    <div class="hero-marquee-track">
+      <span>EL LUGAR ES LO DE MENOS</span><span class="msep">·</span>
+      <span>LA NOCHE ES LO DE MÁS</span><span class="msep">·</span>
+      <span>CONEXIÓN HUMANA</span><span class="msep">·</span>
+      <span>MEDELLÍN SIN LÍMITES</span><span class="msep">·</span>
+      <span>PROJECT BELT 04</span><span class="msep">·</span>
+      <span>EL LUGAR ES LO DE MENOS</span><span class="msep">·</span>
+      <span>LA NOCHE ES LO DE MÁS</span><span class="msep">·</span>
+      <span>CONEXIÓN HUMANA</span><span class="msep">·</span>
+      <span>MEDELLÍN SIN LÍMITES</span><span class="msep">·</span>
+      <span>PROJECT BELT 04</span><span class="msep">·</span>
+    </div>
+  </div>
+
+  <!-- ── Scroll Indicator ───────────────── -->
   <div class="hero-scroll-hint" id="heroScrollHint" aria-hidden="true">
     <div class="scroll-bar"></div>
   </div>
@@ -117,444 +105,486 @@
 </section>
 
 <style>
-/* ════════════════════════════════════════
-   HERO SECTION — Stage 01
-════════════════════════════════════════ */
+  /* ═══════════════════════════════════════
+     HERO — CONCEPT A: Editorial Takeover
+  ═══════════════════════════════════════ */
 
-.hero {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background: var(--void);
-}
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--void);
+  }
 
-/* ── Video ─────────────────────────────── */
-.hero-vid-wrap {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-}
+  /* ── Video Background ── */
+  .hero-vid-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .hero-bg-video {
+    position: absolute;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.38;
+    filter: contrast(1.1) brightness(0.85) saturate(1.15);
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 90% 50% at 50% 0%, rgba(8,8,16,0.5) 0%, transparent 100%),
+      radial-gradient(ellipse 100% 60% at 50% 100%, rgba(8,8,16,0.95) 0%, transparent 100%),
+      radial-gradient(ellipse 40% 80% at 0% 50%, rgba(8,8,16,0.4) 0%, transparent 100%);
+    z-index: 1;
+  }
 
-.hero-vid-wrap iframe {
-  position: absolute;
-  /* Cover scaling: always fill viewport regardless of aspect ratio */
-  width:  max(100vw, calc(100vh * 16 / 9));
-  height: max(100vh, calc(100vw * 9 / 16));
-  left: 50%;
-  top:  50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  border: none;
-}
+  /* ── Disco Lights ── */
+  .disco-lights-container {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .disco-light {
+    position: absolute;
+    width: 42vw; height: 42vw;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0;
+    mix-blend-mode: screen;
+    animation: disco-pulse 8s infinite alternate ease-in-out;
+  }
+  .disco-light.red    { background: radial-gradient(circle, rgba(255,45,85,0.4) 0%, transparent 70%);   top: -10%;  left: 10%;   animation-delay: 0s; }
+  .disco-light.teal   { background: radial-gradient(circle, rgba(0,229,190,0.25) 0%, transparent 70%);  bottom: 15%; right: 20%;  animation-delay: 2s; }
+  .disco-light.violet { background: radial-gradient(circle, rgba(123,47,255,0.3) 0%, transparent 70%);  top: 40%;   left: -5%;   animation-delay: 4s; }
+  .disco-light.amber  { background: radial-gradient(circle, rgba(255,140,0,0.22) 0%, transparent 70%);  bottom: -5%; left: 30%;  animation-delay: 1s; }
+  .disco-light.pink   { background: radial-gradient(circle, rgba(255,105,180,0.22) 0%, transparent 70%); top: 10%;  right: -10%; animation-delay: 5s; }
+  .disco-light.blue   { background: radial-gradient(circle, rgba(0,191,255,0.22) 0%, transparent 70%);  top: 50%;   right: 8%;   animation-delay: 3s; }
 
-/* Dark cinematic overlay — heavier at edges */
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(8, 8, 16, 0.72) 0%,
-      rgba(8, 8, 16, 0.42) 40%,
-      rgba(8, 8, 16, 0.55) 65%,
-      rgba(8, 8, 16, 0.85) 100%
-    ),
-    radial-gradient(
-      ellipse 80% 80% at 50% 50%,
-      transparent 30%,
-      rgba(8, 8, 16, 0.4) 100%
+  @keyframes disco-pulse {
+    0%   { opacity: 0;    transform: scale(0.8)  translate(0, 0); }
+    50%  { opacity: 0.65; transform: scale(1.15) translate(20px, -20px); }
+    100% { opacity: 0;    transform: scale(0.9)  translate(-10px, 10px); }
+  }
+
+  /* ── Vignette ── */
+  .hero-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: radial-gradient(ellipse 85% 80% at 50% 50%, transparent 30%, rgba(0,0,0,0.72) 100%);
+  }
+
+  /* ── Giant Ghost Brand Anchor ── */
+  .hero-brand-giant {
+    position: absolute;
+    left: -3vw;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--display);
+    font-size: clamp(160px, 26vw, 460px);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(240, 235, 227, 0.07);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 2;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    user-select: none;
+  }
+
+  /* ── Editorial Split Layout ── */
+  .hero-editorial {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 130px 6vw 60px 10vw;
+    gap: 48px;
+    min-height: 75vh;
+  }
+
+  /* Left: Manifesto zone */
+  .hero-left {
+    flex: 1;
+    max-width: 58%;
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--dusk);
+    margin-bottom: 36px;
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  .eyebrow-num  { color: var(--red); }
+  .eyebrow-sep  { opacity: 0.4; }
+
+  .manifesto-title {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--display);
+    font-size: clamp(48px, 6.5vw, 92px);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    text-transform: uppercase;
+  }
+  .m-line {
+    display: block;
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  /* Right: Editorial Video Monitor */
+  .hero-right {
+    flex-shrink: 0;
+  }
+  .editorial-monitor {
+    position: relative;
+    width: clamp(190px, 20vw, 330px);
+    aspect-ratio: 3/4;
+    opacity: 0;
+    transform: translateX(28px) rotate(1deg);
+  }
+  .monitor-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      0 32px 64px rgba(0, 0, 0, 0.75),
+      0 0 0 1px rgba(255, 255, 255, 0.04);
+  }
+  .monitor-video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7) contrast(1.1) saturate(1.2);
+  }
+  .monitor-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(8, 8, 16, 0.92) 0%,
+      rgba(8, 8, 16, 0.25) 45%,
+      transparent 100%
     );
-}
+    z-index: 1;
+  }
+  /* Date badge bottom-left */
+  .monitor-badge {
+    position: absolute;
+    bottom: 16px; left: 16px;
+    z-index: 2;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .monitor-month {
+    font-family: var(--body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    color: var(--silver);
+    text-transform: uppercase;
+  }
+  .monitor-day {
+    font-family: var(--display);
+    font-size: 36px;
+    line-height: 1;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+  }
+  /* Project tag top-right */
+  .monitor-tag {
+    position: absolute;
+    top: 14px; right: 14px;
+    z-index: 2;
+    font-family: var(--body);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--red);
+    background: rgba(255, 45, 85, 0.12);
+    border: 1px solid rgba(255, 45, 85, 0.28);
+    padding: 4px 8px;
+    border-radius: 2px;
+  }
+  /* Glow behind monitor */
+  .monitor-glow {
+    position: absolute;
+    inset: -20px;
+    border-radius: 16px;
+    background: radial-gradient(circle, rgba(255, 45, 85, 0.18) 0%, transparent 70%);
+    filter: blur(28px);
+    z-index: -1;
+    animation: monitor-pulse 4s ease-in-out infinite;
+  }
+  @keyframes monitor-pulse {
+    0%, 100% { opacity: 0.5; }
+    50%       { opacity: 1;   }
+  }
 
-/* ── Giant parallax BG word ────────────── */
-.hero-bg-word {
-  position: absolute;
-  bottom: -8%;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: var(--display);
-  font-size: clamp(180px, 30vw, 380px);
-  font-weight: 400;
-  letter-spacing: .04em;
-  color: rgba(240, 235, 227, 0.025);
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-  will-change: transform;
-  z-index: 1;
-  line-height: 1;
-}
+  /* ── Bottom Zone ── */
+  .hero-bottom {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 6vw 56px 10vw;
+    gap: 40px;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .hero-desc-text {
+    font-family: var(--body);
+    font-size: clamp(13px, 1.3vw, 15px);
+    color: var(--silver);
+    max-width: 300px;
+    line-height: 1.65;
+  }
 
-/* ── Grain ─────────────────────────────── */
-.hero-grain {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0.45;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
-}
+  /* ── Event Info Marquee ── */
+  .hero-marquee-wrap {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    overflow: hidden;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    opacity: 0;
+  }
+  .hero-marquee-track {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    animation: hero-marquee 22s linear infinite;
+    will-change: transform;
+  }
+  .hero-marquee-track span {
+    font-family: var(--display);
+    font-size: 11px;
+    letter-spacing: .22em;
+    color: var(--dusk);
+    padding: 0 18px;
+  }
+  .hero-marquee-track .msep {
+    color: var(--red);
+    padding: 0 2px;
+    opacity: 0.7;
+  }
+  @keyframes hero-marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
 
-/* ── Content layout ────────────────────── */
-.hero-inner {
-  position: relative;
-  z-index: 10;
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: clamp(80px, 10vh, 140px) clamp(24px, 6vw, 80px) clamp(80px, 10vh, 140px);
-}
+  /* ── VIP Floating Button ── */
+  .vip-booking-btn {
+    position: absolute;
+    bottom: 80px; right: 40px;
+    width: 88px; height: 88px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    z-index: 100;
+    box-shadow: 0 0 36px rgba(255, 45, 85, 0.4);
+    transition:
+      transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      box-shadow 0.4s;
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  .vip-booking-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 60px rgba(255, 45, 85, 0.65);
+  }
+  .vip-inner {
+    color: #fff;
+    font-family: var(--display);
+    font-size: 13px;
+    line-height: 1.1;
+    text-align: center;
+    letter-spacing: .05em;
+  }
 
-/* ── Eyebrow ───────────────────────────── */
-.hero-eyebrow {
-  font-family: var(--body);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--dusk);
-  margin-bottom: clamp(24px, 3.5vh, 40px);
+  /* ── Scroll Indicator ── */
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 44px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    opacity: 0;
+  }
+  .scroll-bar {
+    width: 2px; height: 44px;
+    background: linear-gradient(to bottom, var(--red), transparent);
+    animation: scroll-pulse 2s ease-in-out infinite;
+  }
+  @keyframes scroll-pulse {
+    0%, 100% { transform: scaleY(1) translateY(0);      opacity: .7; }
+    50%       { transform: scaleY(0.5) translateY(14px); opacity: 1;  }
+  }
 
-  /* Initially hidden — revealed by GSAP */
-  opacity: 0;
-  transform: translateY(12px);
-}
-.eyebrow-dash { color: var(--red); }
-
-/* ── Line 1 — scramble text ────────────── */
-.hero-line-1 {
-  font-family: var(--display);
-  font-size: clamp(52px, 9.5vw, 140px);
-  font-weight: 400;
-  color: var(--cream);
-  line-height: .92;
-  letter-spacing: .02em;
-  margin-bottom: clamp(8px, 1.2vh, 16px);
-
-  opacity: 0;
-  transform: translateY(20px);
-  will-change: opacity, transform;
-}
-
-/* ── Line 2 — char split, red gradient ─── */
-.hero-line-2 {
-  font-family: var(--display);
-  font-size: clamp(40px, 7.5vw, 110px);
-  font-weight: 400;
-  line-height: .92;
-  letter-spacing: .02em;
-  margin-bottom: clamp(28px, 4.5vh, 56px);
-
-  /* Red → violet gradient on the text */
-  background: var(--grad-hero);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-
-  /* Chars start hidden — Splitting.js handles each .char */
-  opacity: 0;
-}
-
-/* Splitting.js chars — each starts clipped below */
-.hero-line-2 .char {
-  display: inline-block;
-  will-change: transform, opacity;
-}
-
-/* ── Body copy ─────────────────────────── */
-.hero-body {
-  font-family: var(--body);
-  font-size: clamp(14px, 1.7vw, 18px);
-  font-weight: 400;
-  line-height: 1.65;
-  color: var(--silver);
-  margin-bottom: clamp(36px, 5.5vh, 64px);
-
-  opacity: 0;
-  transform: translateY(16px);
-}
-
-/* ── Stats ─────────────────────────────── */
-.hero-stats {
-  display: flex;
-  align-items: center;
-  gap: clamp(20px, 3.5vw, 40px);
-  margin-bottom: clamp(36px, 5.5vh, 64px);
-
-  opacity: 0;
-  transform: translateY(14px);
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.stat-num {
-  font-family: var(--display);
-  font-size: clamp(36px, 5.5vw, 72px);
-  font-weight: 400;
-  color: var(--cream);
-  line-height: 1;
-  letter-spacing: .02em;
-  font-variant-numeric: tabular-nums;
-}
-
-.stat-label {
-  font-family: var(--body);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--dusk);
-}
-
-.stat-sep {
-  width: 1px;
-  height: clamp(32px, 4vw, 52px);
-  background: var(--border-hi);
-  flex-shrink: 0;
-}
-
-/* ── CTA row ───────────────────────────── */
-.hero-cta {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-
-  opacity: 0;
-  transform: translateY(14px);
-}
-
-/* ── Scroll indicator ──────────────────── */
-.hero-scroll-hint {
-  position: absolute;
-  bottom: 36px;
-  right: clamp(24px, 5vw, 60px);
-  z-index: 10;
-  display: flex;
-  align-items: center;
-
-  opacity: 0;
-}
-
-.scroll-bar {
-  width: 1px;
-  height: 56px;
-  background: linear-gradient(to bottom, var(--red), transparent);
-  animation: scroll-pulse 2s ease-in-out infinite;
-}
-
-@keyframes scroll-pulse {
-  0%   { transform: scaleY(1) translateY(0);    opacity: .7; }
-  50%  { transform: scaleY(0.5) translateY(14px); opacity: 1; }
-  100% { transform: scaleY(1) translateY(0);    opacity: .7; }
-}
-
-/* ── Prefers reduced motion ────────────── */
-@media (prefers-reduced-motion: reduce) {
-  .hero-vid-wrap { display: none; }
-  .scroll-bar    { animation: none; }
-}
-
-/* ── Mobile tweaks ─────────────────────── */
-@media (max-width: 640px) {
-  .hero-cta { flex-direction: column; align-items: flex-start; }
-  .hero-cta .btn-primary,
-  .hero-cta .btn-secondary { width: 100%; justify-content: center; }
-}
+  /* ═══ MOBILE ═══════════════════════════════ */
+  @media (max-width: 900px) {
+    .hero-editorial {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 120px 24px 40px;
+      gap: 36px;
+      min-height: auto;
+    }
+    .hero-left {
+      max-width: 100%;
+      order: 2;
+    }
+    .hero-right {
+      align-self: flex-end;
+      order: 1;
+      width: min(52vw, 210px);
+    }
+    .editorial-monitor { width: 100%; }
+    .manifesto-title {
+      font-size: clamp(44px, 10vw, 68px);
+    }
+    .hero-brand-giant {
+      font-size: clamp(120px, 40vw, 220px);
+      left: -4vw;
+    }
+    .hero-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 24px 60px;
+    }
+    .vip-booking-btn {
+      bottom: 66px; right: 20px;
+      width: 76px; height: 76px;
+    }
+  }
 </style>
 
 <script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import Splitting from 'splitting';
-
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
   gsap.registerPlugin(ScrollTrigger);
 
-  /* ─────────────────────────────────────────
-    SPLITTING — initialize immediately so
-    .char spans exist before GSAP runs
-  ───────────────────────────────────────── */
-  Splitting();
+  /* ── DOM refs ── */
+  const section      = document.getElementById("stage-01")!;
+  const brandGiant   = document.getElementById("heroBrandGiant")!;
+  const eyebrow      = document.getElementById("heroEyebrow")!;
+  const manifestoLines = document.querySelectorAll(".m-line");
+  const monitor      = document.getElementById("editorialMonitor")!;
+  const heroBottom   = document.getElementById("heroBottom")!;
+  const marquee      = document.getElementById("heroMarquee")!;
+  const vipBtn       = document.getElementById("vipBookingBtn")!;
+  const scrollHint   = document.getElementById("heroScrollHint")!;
 
-  /* ─────────────────────────────────────────
-    DOM REFERENCES
-  ───────────────────────────────────────── */
-  const section   = document.getElementById('stage-01')!;
-  const eyebrow   = document.getElementById('heroEyebrow')!;
-  const line1     = document.getElementById('heroLine1')!;
-  const line2     = document.getElementById('heroLine2')!;
-  const body      = document.getElementById('heroBody')!;
-  const stats     = document.getElementById('heroStats')!;
-  const cta       = document.getElementById('heroCta')!;
-  const scrollHint = document.getElementById('heroScrollHint')!;
-  const bgWord    = document.getElementById('heroBgWord')!;
-
-  /* ─────────────────────────────────────────
-    TEXT SCRAMBLE (Planetoño technique)
-    Resolves left-to-right from random chars
-  ───────────────────────────────────────── */
-  function scrambleText(el: HTMLElement, finalText: string, duration = 900) {
-    const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#&·';
-    const totalFrames = Math.round(duration / 16.7);
-    let frame = 0;
-
-    el.style.opacity    = '1';
-    el.style.transform  = 'translateY(0)';
-    el.style.willChange = 'contents';
-
-    const tick = () => {
-      el.textContent = finalText
-        .split('')
-        .map((char, i) => {
-          if (char === ' ' || char === '.') return char;
-          // Letters resolve progressively left → right
-          if (i < Math.floor((frame / totalFrames) * finalText.length)) return char;
-          return CHARS[Math.floor(Math.random() * CHARS.length)];
-        })
-        .join('');
-
-      frame++;
-      if (frame < totalFrames) requestAnimationFrame(tick);
-      else el.textContent = finalText; // guarantee exact final
-    };
-
-    requestAnimationFrame(tick);
-  }
-
-  /* ─────────────────────────────────────────
-    COUNTER ANIMATION (Eventbrite technique)
-  ───────────────────────────────────────── */
-  function animateCounter(el: HTMLElement, target: number, suffix = '', duration = 1400) {
-    const start = performance.now();
-
-    const tick = (now: number) => {
-      const elapsed  = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      // Exponential ease-out
-      const eased    = 1 - Math.pow(1 - progress, 4);
-      const value    = Math.floor(eased * target);
-
-      el.textContent = value + (progress >= 1 && suffix ? suffix : '');
-      if (progress < 1) requestAnimationFrame(tick);
-    };
-
-    requestAnimationFrame(tick);
-  }
-
-  /* ─────────────────────────────────────────
-    PARALLAX BG WORD
-    ScrollTrigger scrub — set up after lenis ready
-  ───────────────────────────────────────── */
-  gsap.to(bgWord, {
-    yPercent: -25,
-    ease: 'none',
+  /* ── Subtle parallax on the ghost brand word ── */
+  gsap.to(brandGiant, {
+    yPercent: -12,
+    ease: "none",
     scrollTrigger: {
       trigger: section,
-      start: 'top bottom',
-      end: 'bottom top',
+      start: "top top",
+      end: "bottom top",
       scrub: true,
     },
   });
 
-  /* ─────────────────────────────────────────
-    MAIN REVEAL SEQUENCE
-    Triggered by 'belts:enter' from WelcomeScreen
-  ───────────────────────────────────────── */
+  /* ── Main reveal — fires on 'belts:enter' ── */
   function runHeroSequence() {
-    // Instantly expose #site-main — individual elements animate in via GSAP
-    const site = document.getElementById('site-main');
+    const site = document.getElementById("site-main");
     if (site) {
-      site.style.transition    = 'none';
-      site.style.opacity       = '1';
-      site.style.pointerEvents = 'all';
+      site.style.transition    = "none";
+      site.style.opacity       = "1";
+      site.style.pointerEvents = "all";
     }
 
-    const chars = line2.querySelectorAll<HTMLElement>('.char');
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-    // Eyebrow fades in
-    gsap.to(eyebrow, {
+    // 0. Ghost BELTS brand word fades into atmosphere first
+    tl.to(brandGiant, {
+      opacity: 1,
+      duration: 2.0,
+      ease: "power1.out",
+    }, 0);
+
+    // 1. Stage eyebrow
+    tl.fromTo(eyebrow,
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.7 },
+      0.25
+    );
+
+    // 2. Manifesto lines stagger up
+    tl.to(manifestoLines, {
       opacity: 1,
       y: 0,
-      duration: 0.7,
-      ease: 'power3.out',
-      delay: 0.1,
-    });
+      stagger: 0.09,
+      duration: 0.85,
+    }, 0.45);
 
-    // Line 1: scramble (starts while blackout is still lifting)
-    gsap.delayedCall(0.4, () => {
-      scrambleText(line1, 'NO IMPORTA EL LUGAR.', 900);
-    });
+    // 3. Monitor slides in from right with slight tilt
+    tl.to(monitor, {
+      opacity: 1,
+      x: 0,
+      rotate: 0,
+      duration: 1.1,
+      ease: "power4.out",
+    }, 0.55);
 
-    // Line 2: chars fly in from below, staggered
-    gsap.set(chars, { opacity: 0, y: '105%', rotateX: -25 });
-    gsap.set(line2, { opacity: 1 }); // reveal the container so chars show
-
-    gsap.to(chars, {
+    // 4. Bottom zone rises
+    tl.to(heroBottom, {
       opacity: 1,
       y: 0,
-      rotateX: 0,
+      duration: 0.85,
+    }, 1.0);
+
+    // 5. Marquee strip fades in
+    tl.to(marquee, {
+      opacity: 1,
+      duration: 0.8,
+    }, 1.15);
+
+    // 6. VIP button pops
+    tl.to(vipBtn, {
+      opacity: 1,
+      scale: 1,
+      duration: 0.65,
+      ease: "back.out(1.7)",
+    }, 1.25);
+
+    // 7. Scroll hint
+    tl.to(scrollHint, {
+      opacity: 1,
       duration: 0.6,
-      ease: 'power4.out',
-      stagger: 0.028,
-      delay: 1.3,
-    });
-
-    // Body copy
-    gsap.to(body, {
-      opacity: 1,
-      y: 0,
-      duration: 0.8,
-      ease: 'power3.out',
-      delay: 2.1,
-    });
-
-    // Stats row slides in + counters
-    gsap.to(stats, {
-      opacity: 1,
-      y: 0,
-      duration: 0.7,
-      ease: 'power3.out',
-      delay: 2.5,
-      onComplete: () => {
-        // Start counter animations
-        const statEls = [
-          { id: 'statPersonas', target: 300, suffix: '+' },
-          { id: 'statEventos',  target: 9,   suffix: ''  },
-          { id: 'statDJs',      target: 15,  suffix: '+' },
-        ];
-        statEls.forEach(({ id, target, suffix }, i) => {
-          const el = document.getElementById(id);
-          if (el) setTimeout(() => animateCounter(el, target, suffix, 1200), i * 120);
-        });
-      },
-    });
-
-    // CTA
-    gsap.to(cta, {
-      opacity: 1,
-      y: 0,
-      duration: 0.7,
-      ease: 'back.out(1.4)',
-      delay: 3.0,
-    });
-
-    // Scroll hint
-    gsap.to(scrollHint, {
-      opacity: 1,
-      duration: 0.8,
-      ease: 'power2.out',
-      delay: 3.5,
-    });
+    }, 1.55);
   }
 
-  /* ─────────────────────────────────────────
-    LISTEN FOR PORTAL TRANSITION COMPLETE
-  ───────────────────────────────────────── */
-  window.addEventListener('belts:enter', runHeroSequence, { once: true });
+  window.addEventListener("belts:enter", runHeroSequence, { once: true });
 </script>

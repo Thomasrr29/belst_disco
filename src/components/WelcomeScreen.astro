@@ -13,6 +13,15 @@
   <div class="ws-bg-wrap" id="wsBgWrap">
     <div id="ws-shader"  class="ws-shader"  aria-hidden="true"></div>
     <div class="ws-noise"                   aria-hidden="true"></div>
+    <!-- Soft disco light orbs -->
+    <div class="ws-disco-orbs" aria-hidden="true">
+      <div class="ws-orb orb-red"></div>
+      <div class="ws-orb orb-violet"></div>
+      <div class="ws-orb orb-teal"></div>
+      <div class="ws-orb orb-pink"></div>
+      <div class="ws-orb orb-amber"></div>
+      <div class="ws-orb orb-blue"></div>
+    </div>
   </div>
 
   <!-- Edge vignette (intensifies during transition) -->
@@ -23,21 +32,17 @@
 
     <!-- Sequential sentences -->
     <div class="ws-stage">
-      <p class="ws-line" id="wsL0">Not everyone is invited.</p>
-      <p class="ws-line" id="wsL1">Most people shouldn't be here.</p>
-      <p class="ws-line" id="wsL2">This is not for everyone.</p>
-      <p class="ws-question" id="wsL3">Are you?</p>
+      <p class="ws-line" id="wsL0">Algunos lo vivieron.</p>
+      <p class="ws-line" id="wsL1">El resto lo imagina.</p>
+      <p class="ws-line" id="wsL2">La diferencia es enorme.</p>
+      <p class="ws-question" id="wsL3">¿TÚ?</p>
     </div>
 
     <!-- CTA -->
-    <button class="ws-btn" id="wsBtn" aria-label="Enter Belts Party">
-      <span class="ws-btn-label">Let me in</span>
-      <span class="ws-btn-ring" aria-hidden="true"></span>
+    <button class="bp-button" id="wsBtn" aria-label="Entrar a Belts Party" style="opacity: 0; transform: translateY(12px); margin-top: clamp(48px, 9vh, 96px);">
+      Quiero vivirlo.
     </button>
-
-    <!-- Footer -->
-    <p class="ws-footer" id="wsFooter">@beltsparty · Medellín, Colombia</p>
-
+    
   </div>
 </div>
 
@@ -51,6 +56,8 @@
 </div>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&display=swap');
+
 /* ════════════════════════════════════════
    WELCOME SCREEN
 ════════════════════════════════════════ */
@@ -139,16 +146,19 @@
 
 .ws-line {
   position: absolute;
-  font-family: var(--body);
-  font-size: clamp(13px, 1.8vw, 22px);
-  font-weight: 300;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: rgba(240, 235, 227, 0.68);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(16px, 2.2vw, 26px);
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: rgba(240, 235, 227, 0.72);
   opacity: 0;
   transform: translateY(16px);
   will-change: opacity, transform;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 80vw;
+  text-align: center;
+  line-height: 1.4;
 }
 
 .ws-question {
@@ -157,12 +167,16 @@
   font-size: clamp(80px, 15vw, 180px);
   font-weight: 400;
   letter-spacing: .05em;
-  color: var(--cream);
   opacity: 0;
   transform: translateY(22px);
   will-change: opacity, transform;
   line-height: 1;
-  text-shadow: 0 0 100px rgba(123, 47, 255, 0.55);
+  /* Gradient text — disco glow */
+  background: linear-gradient(135deg, #fff 0%, rgba(255,45,85,0.9) 50%, rgba(123,47,255,0.9) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 40px rgba(255, 45, 85, 0.4));
 }
 
 /* ── CTA Button ───────────────────────── */
@@ -253,33 +267,110 @@
   pointer-events: none;
 }
 
-/* ════════════════════════════════════════
-   TRANSITION OVERLAY
-════════════════════════════════════════ */
+  /* ── Transition Overlay ── */
+  .t-overlay {
+    position: fixed; inset: 0;
+    z-index: 500;
+    pointer-events: none;
+  }
+  .t-flash {
+    position: absolute; inset: 0;
+    background: #ffffff;
+    opacity: 0;
+    will-change: opacity;
+  }
+  .t-blackout {
+    position: absolute; inset: 0;
+    background: #020208;
+    opacity: 0;
+    will-change: opacity;
+  }
 
-.t-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 500;          /* above everything */
-  pointer-events: none;  /* invisible & non-blocking until triggered */
-}
-
-/* White flash layer */
-.t-flash {
+/* ── Soft Disco Background Orbs ────────────────────────────────────────── */
+.ws-disco-orbs {
   position: absolute;
   inset: 0;
-  background: #ffffff;
-  opacity: 0;
-  will-change: opacity;
+  pointer-events: none;
+  z-index: 1;
 }
 
-/* Black absorption layer */
-.t-blackout {
+.ws-orb {
   position: absolute;
-  inset: 0;
-  background: #020208;
+  border-radius: 50%;
+  mix-blend-mode: screen;
   opacity: 0;
-  will-change: opacity;
+  will-change: transform, opacity;
+}
+
+/* Individual orb positions, sizes, colors & timing */
+.orb-red {
+  width: 55vw; height: 55vw;
+  background: radial-gradient(circle, rgba(220, 30, 70, 0.55) 0%, transparent 68%);
+  top: -15%; right: -10%;
+  filter: blur(80px);
+  animation: orb-drift-a 28s ease-in-out infinite;
+}
+.orb-violet {
+  width: 50vw; height: 50vw;
+  background: radial-gradient(circle, rgba(100, 30, 220, 0.45) 0%, transparent 68%);
+  bottom: -20%; left: -5%;
+  filter: blur(90px);
+  animation: orb-drift-b 34s ease-in-out infinite;
+  animation-delay: -10s;
+}
+.orb-teal {
+  width: 40vw; height: 40vw;
+  background: radial-gradient(circle, rgba(0, 180, 160, 0.35) 0%, transparent 68%);
+  top: 30%; right: 30%;
+  filter: blur(100px);
+  animation: orb-drift-c 26s ease-in-out infinite;
+  animation-delay: -6s;
+}
+.orb-pink {
+  width: 35vw; height: 35vw;
+  background: radial-gradient(circle, rgba(220, 50, 140, 0.3) 0%, transparent 68%);
+  bottom: 10%; right: -5%;
+  filter: blur(85px);
+  animation: orb-drift-a 30s ease-in-out infinite;
+  animation-delay: -18s;
+}
+.orb-amber {
+  width: 30vw; height: 30vw;
+  background: radial-gradient(circle, rgba(220, 130, 20, 0.28) 0%, transparent 68%);
+  top: 10%; left: 20%;
+  filter: blur(90px);
+  animation: orb-drift-b 38s ease-in-out infinite;
+  animation-delay: -22s;
+}
+.orb-blue {
+  width: 38vw; height: 38vw;
+  background: radial-gradient(circle, rgba(30, 90, 220, 0.3) 0%, transparent 68%);
+  top: 50%; left: -10%;
+  filter: blur(95px);
+  animation: orb-drift-c 32s ease-in-out infinite;
+  animation-delay: -14s;
+}
+
+@keyframes orb-drift-a {
+  0%   { opacity: 0;    transform: translate(0, 0)    scale(0.85); }
+  20%  { opacity: 1; }
+  50%  { opacity: 0.7;  transform: translate(4vw, -6vh)  scale(1.1);  }
+  80%  { opacity: 1; }
+  100% { opacity: 0;    transform: translate(0, 0)    scale(0.85); }
+}
+@keyframes orb-drift-b {
+  0%   { opacity: 0;    transform: translate(0, 0)    scale(1);    }
+  25%  { opacity: 0.8; }
+  55%  { opacity: 0.6;  transform: translate(-5vw, 5vh) scale(1.15); }
+  80%  { opacity: 0.8; }
+  100% { opacity: 0;    transform: translate(0, 0)    scale(1);    }
+}
+@keyframes orb-drift-c {
+  0%   { opacity: 0;    transform: translate(0, 0)   scale(0.9); }
+  30%  { opacity: 0.7; }
+  60%  { opacity: 0.5;  transform: translate(3vw, 4vh) scale(1.05); }
+  85%  { opacity: 0.7; }
+  100% { opacity: 0;    transform: translate(0, 0)   scale(0.9); }
 }
 </style>
 
@@ -362,10 +453,10 @@
     Each line: fade in → hold → fade out
     Final "Are you?" stays → button appears
   ───────────────────────────────────────── */
-  const APPEAR  = 1.0;
-  const HOLD    = 1.5;
-  const LEAVE   = 0.65;
-  const GAP     = 0.2;
+  const APPEAR  = 0.7; // Faster (was 1.0)
+  const HOLD    = 1.0; // Faster (was 1.5)
+  const LEAVE   = 0.5; // Faster (was 0.65)
+  const GAP     = 0.15; // Faster (was 0.2)
 
   const intro = gsap.timeline({ delay: 0.5 });
 

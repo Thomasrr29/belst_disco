@@ -1,0 +1,384 @@
+---
+// src/components/Manifesto.astro
+---
+
+<section
+  class="bp-section grain manifesto-scroll"
+  id="stage-02"
+  data-stage="02"
+  aria-label="Stage 02: Manifiesto"
+>
+  <div class="m-wrapper">
+    <!-- Floating Manifesto Assets -->
+    <img src="/drinks2.png" class="floating-asset depth-back blend-screen slow-parallax" style="width: 50vw; max-width: 600px; top: 15%; right: 5%; transform: rotate(-10deg); opacity: 0.8;" alt=""/>
+    <img src="/drinks3.png" class="floating-asset depth-mid blend-dodge fast-parallax" style="width: 35vw; max-width: 450px; top: 65%; left: -5%; transform: rotate(20deg); opacity: 0.9;" alt=""/>
+    
+    <!-- BLOCK 1: Left aligned image -->
+    <div class="m-block align-left">
+      <div class="m-img-wrap gs-img slow-parallax">
+        <img src="/disco/1.png" alt="Nightlife scene" loading="lazy" />
+      </div>
+    </div>
+
+    <!-- BLOCK 2: Right aligned text & image -->
+    <div class="m-block align-right overlap-up">
+      <div class="flex-combo">
+        <div class="m-text-wrap gs-text">
+          <h2 class="t-display m-title">EL CAOS ES NUESTRO<br/>ESCENARIO.</h2>
+        </div>
+        <div class="m-img-wrap gs-img offset-image">
+          <img src="/disco/2.png" alt="People" loading="lazy" style="filter: grayscale(100%) contrast(1.1);" />
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCK 3: Heavy overlap - Left Image + Right Quote Box -->
+    <div class="m-block split-overlap">
+      <div class="m-img-wrap gs-img portrait-img fast-parallax">
+        <img src="/disco/6.png" alt="DJ portrait" loading="lazy" />
+      </div>
+      <div class="m-text-wrap gs-text quote-box">
+        <p class="t-h1 quote-text" style="color:var(--cream);">
+          "DEJAMOS DE SEGUIR REGLAS CUANDO NOS DIMOS CUENTA QUE NOSOTROS PODÍAMOS ESCRIBIRLAS."
+        </p>
+        <p class="t-body-l author-text">— BELTS PARTY</p>
+      </div>
+    </div>
+
+    <!-- BLOCK 4: Right aligned aesthetic image under quote -->
+    <div class="m-block align-right overlap-up-deep z-back">
+      <div class="m-img-wrap gs-img square-img slow-parallax">
+        <img src="/disco/4.png" alt="Atmosphere" loading="lazy" style="filter: brightness(0.8) contrast(1.2);" />
+      </div>
+    </div>
+
+    <!-- BLOCK 5: The grand finale scattered collage -->
+    <div class="m-block full-scatter">
+      <!-- Massive Outline Background Text -->
+      <div class="massive-bg-wrap">
+        <h1 class="massive-text gs-bg-text">SIN REGLAS</h1>
+      </div>
+
+      <div class="scatter-img-1 m-img-wrap gs-img fast-parallax">
+        <img src="/disco/7.png" alt="Party action" loading="lazy" />
+      </div>
+
+      <div class="scatter-img-2 m-img-wrap gs-img slow-parallax">
+        <img src="/disco/8.png" alt="Crowd" loading="lazy" style="filter: grayscale(100%);" />
+      </div>
+
+      <div class="scatter-img-3 m-img-wrap gs-img reverse-parallax">
+        <img src="/disco/9.png" alt="Mixing" loading="lazy" />
+      </div>
+
+      <div class="scatter-text gs-text">
+        <h2 class="t-display m-title">SUDOR.<br/>OSCURIDAD.<br/><span style="color:var(--red);">LIBERTAD.</span></h2>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* Base Container */
+  .manifesto-scroll {
+    background-color: var(--void);
+    padding: 15vh 0 25vh 0;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .m-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+  }
+
+  .m-block {
+    position: relative;
+    width: 100%;
+    margin-bottom: 8vh;
+  }
+
+  /* Image wrappers reset */
+  .m-img-wrap {
+    overflow: hidden;
+    position: relative;
+    border-radius: var(--r-md);
+  }
+  .m-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.05); /* initial scale for GSAP parallax reveal */
+    transition: filter 0.8s ease;
+  }
+  .m-img-wrap:hover img {
+    filter: brightness(1.2) contrast(1.1) !important;
+  }
+
+  /* --- Mobile Default Layout (Stacking nicely) --- */
+  .align-left, .align-right { display: flex; flex-direction: column; gap: 24px; }
+  .gs-img { width: 100%; aspect-ratio: 4/3; }
+  .portrait-img { aspect-ratio: 3/4; }
+  
+  .quote-box {
+    background: var(--night);
+    padding: 32px 24px;
+    border-left: 4px solid var(--red);
+    margin-top: -10vh;
+    position: relative;
+    z-index: 10;
+  }
+  .quote-text {
+    line-height: 1.1;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .author-text {
+    color: var(--silver);
+    font-family: var(--display);
+    letter-spacing: 0.1em;
+  }
+
+  .full-scatter {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-top: 15vh;
+  }
+
+  .massive-bg-wrap {
+    display: none; /* Hide huge text on very small devices or adjust */
+    position: absolute;
+    top: -5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    text-align: center;
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  .massive-text {
+    font-family: var(--display);
+    font-size: 25vw;
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--border-hi);
+    white-space: nowrap;
+    opacity: 0.5;
+  }
+
+  /* --- Desktop Editorial Layout --- */
+  @media (min-width: 768px) {
+    .manifesto-scroll {
+      padding: 20vh 0 35vh 0;
+    }
+    .m-block { margin-bottom: 0px; }
+
+    /* Block 1 */
+    .align-left {
+      display: flex;
+      justify-content: flex-start;
+      margin-left: 4vw;
+      margin-bottom: -15vh; /* overlap next */
+      z-index: 2;
+    }
+    .align-left .gs-img { width: 45vw; max-width: 650px; aspect-ratio: 16/10; }
+
+    /* Block 2 */
+    .align-right {
+      display: flex;
+      justify-content: flex-end;
+      position: relative;
+      z-index: 3;
+    }
+    .flex-combo {
+      display: flex;
+      align-items: flex-end;
+      gap: 48px;
+    }
+    .offset-image { width: 48vw; max-width: 700px; aspect-ratio: 16/9; }
+    .m-title { text-shadow: 0 4px 24px rgba(0,0,0,0.8); }
+
+    /* Block 3 */
+    .split-overlap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 15vh;
+      position: relative;
+    }
+    .portrait-img {
+      width: 40vw;
+      max-width: 500px;
+      margin-right: auto;
+      margin-left: 5vw;
+    }
+    .quote-box {
+      position: absolute;
+      right: 5vw;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 45vw;
+      max-width: 600px;
+      background: rgba(15, 15, 26, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 64px 48px;
+      border: 1px solid var(--border);
+      border-left: none; /* remove mobile border */
+    }
+
+    /* Block 4 */
+    .overlap-up-deep {
+      margin-top: -20vh;
+      margin-right: 15vw;
+      z-index: 1; /* behind quote */
+    }
+    .square-img { width: 35vw; max-width: 450px; aspect-ratio: 1/1; }
+
+    /* Block 5 */
+    .full-scatter {
+      min-height: 140vh;
+      margin-top: 35vh;
+      display: block; /* revert flex for absolute positioning */
+    }
+    .massive-bg-wrap { display: block; }
+
+    .scatter-img-1 {
+      position: absolute;
+      top: 10%;
+      left: 25%;
+      width: 35vw;
+      max-width: 500px;
+      aspect-ratio: 3/2;
+      z-index: 2;
+    }
+    .scatter-img-2 {
+      position: absolute;
+      top: 45%;
+      left: 0;
+      width: 45vw;
+      max-width: 700px;
+      aspect-ratio: 16/9;
+      z-index: 3;
+    }
+    .scatter-img-3 {
+      position: absolute;
+      top: 30%;
+      right: 5vw;
+      width: 30vw;
+      max-width: 450px;
+      aspect-ratio: 4/3;
+      z-index: 4;
+    }
+    .scatter-text {
+      position: absolute;
+      top: 70%;
+      right: 15vw;
+      z-index: 5;
+      max-width: 400px;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  document.addEventListener("DOMContentLoaded", () => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const mm = gsap.matchMedia();
+
+    // Universal Text Entrance
+    gsap.utils.toArray('.gs-text').forEach((txt: any) => {
+      gsap.fromTo(txt, 
+        { y: 60, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1.2,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: txt,
+            start: "top 85%",
+          }
+        }
+      );
+    });
+
+    // Universal Image Entrance (Reveal)
+    gsap.utils.toArray('.gs-img').forEach((imgWrap: any) => {
+      const img = imgWrap.querySelector('img');
+      gsap.fromTo(imgWrap,
+        { clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)' },
+        {
+          clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
+          duration: 1.4,
+          ease: "power4.inOut",
+          scrollTrigger: {
+            trigger: imgWrap,
+            start: "top 85%",
+          }
+        }
+      );
+      // Small scale down on img to add feeling of depth reveal
+      gsap.fromTo(img,
+        { scale: 1.2 },
+        {
+          scale: 1,
+          duration: 1.4,
+          ease: "power4.inOut",
+          scrollTrigger: {
+            trigger: imgWrap,
+            start: "top 85%",
+          }
+        }
+      );
+    });
+
+    // Desktop only Parallax
+    mm.add("(min-width: 768px)", () => {
+      
+      // Different Parallax speeds for images
+      gsap.utils.toArray('.slow-parallax').forEach((el: any) => {
+        gsap.to(el, {
+          y: -80,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 1 }
+        });
+      });
+
+      gsap.utils.toArray('.fast-parallax').forEach((el: any) => {
+        gsap.to(el, {
+          y: -180,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 1.5 }
+        });
+      });
+
+      gsap.utils.toArray('.reverse-parallax').forEach((el: any) => {
+        gsap.to(el, {
+          y: 80, // slightly moves down or stays anchoring relative to scroll
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 1 }
+        });
+      });
+
+      // Massive Outline text slight move
+      const bgText = document.querySelector('.gs-bg-text');
+      if (bgText) {
+        gsap.to(bgText, {
+          y: -200,
+          opacity: 0,
+          ease: "none",
+          scrollTrigger: { trigger: '.full-scatter', start: "top center", end: "bottom top", scrub: true }
+        });
+      }
+    });
+  });
+</script>

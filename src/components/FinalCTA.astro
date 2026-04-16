@@ -1,0 +1,190 @@
+---
+// src/components/FinalCTA.astro
+---
+
+<section class="bp-section grain cta-system" id="stage-05" data-stage="05" aria-label="Stage 05: Final Decision">
+  
+  <!-- Ambient Dark Glow -->
+  <div class="cta-glow-bg"></div>
+
+  <div class="cta-container">
+    
+    <!-- 1. The Character -->
+    <div class="character-wrapper gs-char" id="cupid-character">
+      <!-- Floating Assets -->
+      <img src="/drinks5.png" class="floating-asset depth-back blend-screen cta-asset" style="width: 40vw; max-width: 400px; top: -10%; left: -30%; transform: rotate(-15deg); opacity: 0.6;" alt="" />
+      <img src="/fireblocks5.png" class="floating-asset depth-front blend-dodge cta-asset" style="width: 35vw; max-width: 350px; bottom: 20%; right: -40%; transform: rotate(10deg); opacity: 0.8;" alt="" />
+
+      <img src="/cupido.png" alt="The Gatekeeper" class="character-img" />
+    </div>
+
+    <!-- 2. The Powerful Copy -->
+    <div class="cta-content">
+      <p class="t-eyebrow gs-text" style="color:var(--silver); letter-spacing: 0.3em; margin-bottom: 12px;">
+        NOT EVERYONE GETS IN
+      </p>
+      
+      <h2 class="t-display gs-text" style="color:var(--cream); line-height:0.95; font-size: clamp(48px, 10vw, 96px); text-transform: uppercase;">
+        THIS IS WHERE <br/>
+        <span style="color:var(--red);">IT STARTS</span>
+      </h2>
+      
+      <!-- 3. The Call to Action -->
+      <div class="gs-btn" style="margin-top: 56px; position:relative; z-index:20;">
+        <a href="https://wa.me/573053742178?text=I%20WANT%20TO%20BE%20PART" class="bp-button" target="_blank" rel="noopener noreferrer" style="transform: scale(1.4);">
+          I WANT TO BE PART
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .cta-system {
+    min-height: 100vh;
+    background: #000000; /* Pure black */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Intense core glow behind the character */
+  .cta-glow-bg {
+    position: absolute;
+    top: 40%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60vw; 
+    height: 60vw;
+    background: radial-gradient(circle, rgba(255, 45, 85, 0.45) 0%, rgba(123, 47, 255, 0.25) 30%, transparent 70%);
+    filter: blur(80px);
+    z-index: 1;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+
+  /* Container aligning everything beautifully */
+  .cta-container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    padding: 0 24px;
+    margin-top: -10vh; /* Shift up to balance the bottom heavy btn */
+  }
+
+  /* The focal character */
+  .character-wrapper {
+    position: relative;
+    width: 320px; /* Base size */
+    max-width: 70vw;
+    z-index: 5;
+    will-change: transform;
+    margin-bottom: 24px;
+  }
+
+  .character-img {
+    width: 100%;
+    height: auto;
+    /* Create a distinct silhouette effect but maintain character details */
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.9)) contrast(1.15) brightness(0.9);
+  }
+
+  /* Details and CTA */
+  .cta-content {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+  }
+
+  .hover-glow {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .hover-glow:hover {
+    transform: scale(1.05) translateY(-5px);
+  }
+
+  @media (max-width: 600px) {
+    .character-wrapper { width: 240px; margin-bottom: 16px; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  document.addEventListener("DOMContentLoaded", () => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const char = document.getElementById('cupid-character');
+    if (!char) return;
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".cta-system",
+        start: "top 60%", // Triggers when section is comfortably in view
+      }
+    });
+
+    // 1. Initial Appearance Sequence
+    // Character floats up from the dark
+    tl.fromTo(char, 
+      { y: 100, opacity: 0, scale: 0.9 },
+      { y: 0, opacity: 1, scale: 1, duration: 1.4, ease: "power3.out" }
+    )
+    // Text fades in smoothly behind/below
+    .fromTo(".gs-text", 
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, stagger: 0.2, duration: 1, ease: "power2.out" },
+      "-=0.6"
+    )
+    // CTA Button pops exactly where the tension demands it
+    .fromTo(".gs-btn", 
+      { scale: 0.8, opacity: 0, y: 20 },
+      { scale: 1, opacity: 1, y: 0, duration: 0.8, ease: "back.out(1.5)" },
+      "-=0.4"
+    );
+
+    // 2. Idle Ambient Floating (Breathing loop)
+    // Initiate after entrance finishes
+    tl.call(() => {
+      // Subtle vertical floating
+      gsap.to(char, {
+        y: -15,
+        duration: 3.5,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1
+      });
+
+      // Subtle breathing (scale)
+      gsap.to(char, {
+        scale: 1.02,
+        duration: 4,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+        delay: 0.5 // Offset from the Y floating for organic feel
+      });
+
+      // Chaotic floating for items
+      gsap.to('.cta-asset', {
+        y: -30,
+        x: 15,
+        rotate: "+=10",
+        duration: 4.5,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+        stagger: 0.8
+      });
+    });
+
+  });
+</script>
