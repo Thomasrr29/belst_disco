@@ -12,70 +12,119 @@
 
   <div class="gallery-viewport">
     <div class="gallery-track">
-      
       <!-- Slide 1: Intro Text -->
       <div class="track-item flex-center" style="padding-right: 5vw;">
-        <h2 class="t-display text-float gs-fade" style="color:var(--cream); line-height: 1.1; white-space: nowrap;">
-          LA FIESTA <br>
-          <span class="text-stroke" style="-webkit-text-stroke: 2px var(--red);">QUE TODOS</span><br>
+        <h2
+          class="t-display text-float gs-fade"
+          style="color:var(--cream); line-height: 1.1; white-space: nowrap;"
+        >
+          LA FIESTA <br />
+          <span class="text-stroke" style="-webkit-text-stroke: 2px var(--red);"
+            >QUE TODOS</span
+          ><br />
           ESPERABAN.
         </h2>
       </div>
 
-      <!-- Overlapping Stack Cards (Clean Layout matching Ref 1) -->
+      <!-- Overlapping Stack Cards -->
       <div class="track-item overlapping-group">
-        <div class="img-wrapper gs-reveal-img parallax-y-up" style="width: 25vw; height: 60vh; z-index: 1;">
+        <div
+          class="img-wrapper gs-reveal-img parallax-y-up"
+          style="width: 25vw; height: 60vh; z-index: 1;"
+        >
           <img src="/disco/2.png" alt="Fiesta" />
         </div>
-        <div class="img-wrapper gs-reveal-img overlap-card parallax-y-down" style="width: 30vw; height: 45vh; z-index: 2;">
+        <div
+          class="img-wrapper gs-reveal-img overlap-card parallax-y-down"
+          style="width: 30vw; height: 45vh; z-index: 2;"
+        >
           <img src="/disco/6.png" alt="Mood" />
         </div>
-        <div class="img-wrapper gs-reveal-img overlap-card parallax-y-up" style="width: 20vw; height: 50vh; z-index: 3;">
+        <div
+          class="img-wrapper gs-reveal-img overlap-card parallax-y-up"
+          style="width: 20vw; height: 50vh; z-index: 3;"
+        >
           <img src="/disco/4.png" alt="Vibe" />
         </div>
       </div>
 
       <!-- Typography Divider -->
-      <div class="track-item flex-center text-item" style="padding: 0 8vw;">
-         <h2 class="t-h1 gs-fade" style="color:var(--silver); font-weight: 700; max-width: 600px;">
-          SUDOR. OSCURIDAD.<br>
+      <div class="track-item flex-center text-item" style="padding: 0 6vw;">
+        <h2
+          class="t-h1 gs-fade"
+          style="color:var(--silver); font-weight: 700; max-width: 600px;"
+        >
+          SUDOR. OSCURIDAD.<br />
           EXPERIENCIA.
-         </h2>
+        </h2>
       </div>
 
-      <!-- Large Typography Block with Image behind -->
-      <div class="track-item massive-layout gs-fade">
-         <div class="massive-text">
-            <h2>BELTS</h2>
-            <h2>PARTY</h2>
+      <!-- Large Typography Block with Scattered Layout -->
+      <div class="track-item massive-layout">
+         <!-- Center Text -->
+         <div class="massive-text reveal-title">
+            <h2 class="gs-reveal-word">BELTS</h2>
+            <h2 class="gs-reveal-word">PARTY</h2>
          </div>
-         <div class="img-wrapper parallax-y-down" style="position: absolute; right: 10%; top: 20%; width: 25vw; height: 60vh; z-index: 5;">
-            <img src="/disco/10.png" alt="Energy" />
+
+         <!-- Right Side -->
+         <div class="scattered-item gs-fade" style="right: 5%; top: 8%; z-index: 10;">
+            <div class="img-wrapper parallax-y-down" style="width: 18vw; height: 28vh;">
+               <img src="/disco/6.png" alt="Tu Secreto" />
+            </div>
+         </div>
+
+         <div class="scattered-item gs-fade" style="right: 5%; top: 42%; z-index: 5;">
+            <div style="display:flex; flex-direction:column; align-items: flex-start;">
+                <span class="text-5xl md:text-8xl font-bold" style="line-height: 0.9;">TU</span>
+                <span class="text-5xl md:text-8xl font-bold">SECRETO</span>
+            </div>
+         </div>
+
+         <div class="scattered-item gs-fade" style="right: 2%; top: 68%; z-index: 12;">
+            <div class="img-wrapper parallax-y-up" style="width: 18vw; height: 25vh;">
+               <img src="/disco/8.png" alt="Nosotros Guardamos" />
+            </div>
+            <div style="display:flex; flex-direction:column; margin-top: 10px; margin-left: 15px;">
+                <span class="text-3xl md:text-6xl font-bold">NOSOTROS LO</span>
+                <span class="text-3xl md:text-6xl font-bold">GUARDAMOS</span>
+            </div>
          </div>
       </div>
 
       <!-- Standard Size Variations -->
       <div class="track-item flex-row" style="gap: 2vw; padding: 0 4vw;">
-         <div class="img-wrapper gs-reveal-img parallax-y-up" style="width: 35vw; height: 40vh; align-self: flex-end;">
-            <img src="/disco/7.png" alt="Night" />
-         </div>
-         <div class="img-wrapper gs-reveal-img parallax-y-down" style="width: 20vw; height: 65vh; align-self: center;">
-            <img src="/disco/8.png" alt="Details" />
-         </div>
-         <div class="img-wrapper gs-reveal-img parallax-y-up" style="width: 30vw; height: 50vh; align-self: flex-start;">
-            <img src="/disco/1.png" alt="Crowd" />
-         </div>
+        <div
+          class="img-wrapper gs-reveal-img parallax-y-up"
+          style="width: 35vw; height: 40vh; align-self: flex-end;"
+        >
+          <img src="/disco/7.png" alt="Night" />
+        </div>
+        <div
+          class="img-wrapper gs-reveal-img parallax-y-down"
+          style="width: 20vw; height: 65vh; align-self: center;"
+        >
+          <img src="/disco/8.png" alt="Details" />
+        </div>
+        <div
+          class="img-wrapper gs-reveal-img parallax-y-up"
+          style="width: 30vw; height: 50vh; align-self: flex-start;"
+        >
+          <img src="/disco/1.png" alt="Crowd" />
+        </div>
       </div>
 
       <!-- Outro Setup -->
-      <div class="track-item flex-center text-item" style="padding-left: 8vw; padding-right: 20vw;">
+      <div
+        class="track-item flex-center text-item"
+        style="padding-left: 8vw; padding-right: 20vw;"
+      >
         <h2 class="t-h2 gs-fade" style="color:var(--cream); line-height: 1.2;">
-          NO TE ARREPIENTAS<br>
-          MAÑANA POR<br>
-          NO HABER ESTADO.<br>
+          NO TE ARREPIENTAS<br />
+          MAÑANA POR<br />
+          NO HABER ESTADO.<br />
         </h2>
       </div>
-
     </div>
   </div>
 </section>
@@ -84,17 +133,20 @@
   .gallery-pin-wrap {
     height: 100vh;
     width: 100%;
-    background: #0F0F1A; 
-    overflow: hidden; 
+    background: #0f0f1a;
+    overflow: hidden;
     position: relative;
     overscroll-behavior: none;
   }
 
   .gallery-bg-solid {
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: 0;
-    background: #0F0F1A;
+    background: #0f0f1a;
   }
 
   .gallery-viewport {
@@ -105,17 +157,15 @@
     z-index: 1;
   }
 
-  /* The Track using pure Flexbox gaps to eliminate awkward distant spaces */
   .gallery-track {
     display: flex;
     height: 100%;
     align-items: center;
     will-change: transform;
     flex-wrap: nowrap;
-    padding-left: 10vw; /* Initial padding */
+    padding-left: 10vw;
   }
 
-  /* Structural Items */
   .track-item {
     flex-shrink: 0;
     height: 100%;
@@ -123,11 +173,15 @@
     align-items: center;
   }
 
-  .flex-center { justify-content: center; }
-  .flex-row { flex-direction: row; }
+  .flex-center {
+    justify-content: center;
+  }
+  .flex-row {
+    flex-direction: row;
+  }
 
   .text-item {
-     white-space: normal;
+    white-space: normal;
   }
 
   .text-stroke {
@@ -135,63 +189,79 @@
     color: transparent;
   }
 
-  /* Standard Geometric Cards */
   .img-wrapper {
     overflow: hidden;
     position: relative;
-    border-radius: 32px; 
+    border-radius: 32px;
     will-change: transform;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
   }
-  
+
   .img-wrapper img {
-    width: 100%; height: 100%;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     filter: brightness(0.85);
     transform-origin: center;
   }
 
-  /* Overlap Group */
   .overlapping-group {
     display: flex;
     align-items: center;
     position: relative;
   }
-  
+
   .overlap-card {
-    margin-left: -5vw; /* Tight negative margin for clean overlap */
-    /* Add extra drop shadow on overlaps for depth */
-    box-shadow: -15px 10px 40px rgba(0,0,0,0.6);
+    margin-left: -5vw;
+    box-shadow: -15px 10px 40px rgba(0, 0, 0, 0.6);
   }
 
   /* Massive Layout */
   .massive-layout {
     position: relative;
-    width: 90vw; /* Take up a ton of space */
-    justify-content: center;
+    width: 130vw; /* Reduced from 160vw to bring it closer to previous text */
+    justify-content: flex-start; /* Align left to bring title closer */
+    padding-left: 10vw; 
+    overflow: visible;
   }
   .massive-text {
-    text-align: center;
-    z-index: 1;
+    text-align: left;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
   .massive-text h2 {
-    font-size: 15vw; 
-    line-height: 0.8; 
+    font-size: 18vw; 
+    line-height: 0.75; 
     font-weight: 900; 
-    letter-spacing: -4px; 
+    letter-spacing: -6px; 
     color: var(--cream); 
     margin: 0; 
     white-space: nowrap;
+    text-transform: uppercase;
   }
 
-  /* Responsive Constraints */
+  .scattered-item {
+    position: absolute;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .scattered-label {
+    font-family: var(--display);
+    font-size: 2vw;
+    color: var(--cream);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
   @media (max-width: 768px) {
     .gallery-track {
       padding-left: 15vw;
-      gap: 15vw; /* Tighter gap on mobile */
+      gap: 15vw;
     }
     .img-wrapper {
       border-radius: 20px;
@@ -202,26 +272,26 @@
     }
     .overlap-card {
       margin-left: 0;
-      margin-top: -10vh; /* Slide them vertically */
+      margin-top: -10vh;
       width: 70vw !important;
     }
     .overlapping-group > .img-wrapper {
-       width: 80vw !important;
+      width: 80vw !important;
     }
     .track-item.flex-row {
-       flex-direction: column;
-       gap: 20px !important;
+      flex-direction: column;
+      gap: 20px !important;
     }
     .track-item.flex-row > div {
-       width: 70vw !important;
-       align-self: center !important;
+      width: 70vw !important;
+      align-self: center !important;
     }
   }
 </style>
 
 <script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
 
   document.addEventListener("DOMContentLoaded", () => {
     gsap.registerPlugin(ScrollTrigger);
@@ -229,28 +299,24 @@
     const matchMedia = gsap.matchMedia();
 
     matchMedia.add("(min-width: 1px)", () => {
-      const track = document.querySelector('.gallery-track') as HTMLElement;
+      const track = document.querySelector(".gallery-track") as HTMLElement;
       if (!track) return;
 
-      // 1. HORIZONTAL SCROLL PINNING
       let scrollTween = gsap.to(track, {
         x: () => -(track.scrollWidth - window.innerWidth),
         ease: "none",
         scrollTrigger: {
           trigger: ".gallery-pin-wrap",
           pin: true,
-          // Use scrub: true instead of 1 for more immediate, 1:1 tied response
-          // Makes the UX feel significantly less "heavy"/large.
           scrub: true,
-          // End distance is exactly the width difference, reducing perceived scroll length
           end: () => "+=" + (track.scrollWidth - window.innerWidth),
-          invalidateOnRefresh: true
-        }
+          invalidateOnRefresh: true,
+        },
       });
 
-      // 2. IMAGE X PARALLAX
-      gsap.utils.toArray('.gs-reveal-img img').forEach((img: any) => {
-        gsap.fromTo(img, 
+      gsap.utils.toArray(".gs-reveal-img img").forEach((img: any) => {
+        gsap.fromTo(
+          img,
           { xPercent: -15, scale: 1.15 },
           {
             xPercent: 15,
@@ -260,28 +326,27 @@
               containerAnimation: scrollTween,
               start: "left right",
               end: "right left",
-              scrub: true
-            }
-          }
+              scrub: true,
+            },
+          },
         );
       });
 
-      // 3. Y-AXIS PARALLAX (Subtle Floating)
-      gsap.utils.toArray('.parallax-y-up').forEach((el: any) => {
+      gsap.utils.toArray(".parallax-y-up").forEach((el: any) => {
         gsap.to(el, {
-          yPercent: -10, // Dialing back the intensity slightly for a cleaner look
+          yPercent: -10,
           ease: "none",
           scrollTrigger: {
             trigger: el,
             containerAnimation: scrollTween,
             start: "left right",
             end: "right left",
-            scrub: true
-          }
+            scrub: true,
+          },
         });
       });
 
-      gsap.utils.toArray('.parallax-y-down').forEach((el: any) => {
+      gsap.utils.toArray(".parallax-y-down").forEach((el: any) => {
         gsap.to(el, {
           yPercent: 10,
           ease: "none",
@@ -290,17 +355,17 @@
             containerAnimation: scrollTween,
             start: "left right",
             end: "right left",
-            scrub: true
-          }
+            scrub: true,
+          },
         });
       });
 
-      // 4. TEXT FADES
-      gsap.utils.toArray('.gs-fade').forEach((el: any) => {
-        gsap.fromTo(el,
+      gsap.utils.toArray(".gs-fade").forEach((el: any) => {
+        gsap.fromTo(
+          el,
           { opacity: 0, scale: 0.95 },
           {
-            opacity: 1, 
+            opacity: 1,
             scale: 1,
             ease: "power2.out",
             scrollTrigger: {
@@ -308,12 +373,35 @@
               containerAnimation: scrollTween,
               start: "left 85%",
               end: "left 30%",
-              scrub: true
+              scrub: true,
+            },
+          },
+        );
+      });
+
+      // 5. SPECIAL TITLE REVEAL (Appearing little by little)
+      gsap.utils.toArray(".reveal-title .gs-reveal-word").forEach((word: any, i) => {
+        gsap.fromTo(word,
+          { 
+            opacity: 0, 
+            x: 100,
+            clipPath: "inset(0 100% 0 0)" 
+          },
+          {
+            opacity: 1,
+            x: 0,
+            clipPath: "inset(0 0% 0 0)",
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: word,
+              containerAnimation: scrollTween,
+              start: "left 95%", // Starts appearing very early
+              end: "left 40%",
+              scrub: true,
             }
           }
         );
       });
-      
     });
   });
 </script>
